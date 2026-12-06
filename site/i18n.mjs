@@ -44,7 +44,8 @@ export const labels = {
   activateMap:['OpenStreetMap laden','Cargar OpenStreetMap'], priority:['Schwerpunktregion','Cobertura prioritaria'],
   review:['Neue Profile zur Prüfung','Perfiles nuevos para revisión'], noResponse:['Keine Antwort','Sin respuesta'],
   inserted:['Erstellt','Creado'], updated:['Aktualisiert','Actualizado'], deleted:['Gelöscht','Eliminado'],
-  tracked:['Meine Kontakte','Mis seguimientos'], originalReport:['Spanischer Originalbericht','Informe original en castellano']
+  tracked:['Meine Kontakte','Mis seguimientos'], originalReport:['Spanischer Originalbericht','Informe original en castellano'],
+  loading:['Wird geladen…','Cargando…'], retry:['Radar neu laden','Recargar el radar']
 };
 export const english = {
   home:'Overview', people:'People radar', associations:'Associations', institutions:'Universities',
@@ -77,5 +78,6 @@ export const english = {
   menu:'Menu', skip:'Skip to content', active:'Active', inactive:'Paused', editSource:'Configure sources in GitHub',
   weekly:'Weekly monitoring', export:'Export', language:'Language', navigation:'Navigation', brand:'Minerals & fossils',
   activateMap:'Load OpenStreetMap', priority:'Priority region', review:'New profiles for review', noResponse:'No response',
-  inserted:'Created', updated:'Updated', deleted:'Deleted', tracked:'My follow-ups', originalReport:'Original report in Spanish'
+  inserted:'Created', updated:'Updated', deleted:'Deleted', tracked:'My follow-ups', originalReport:'Original report in Spanish',
+  loading:'Loading…', retry:'Reload the radar'
 };

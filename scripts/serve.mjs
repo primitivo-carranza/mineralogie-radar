@@ -3,7 +3,7 @@ import { createReadStream } from 'node:fs';
 import { stat } from 'node:fs/promises';
 import { extname, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
-const root = resolve(fileURLToPath(new URL('../site/',import.meta.url)));
+const root = resolve(fileURLToPath(new URL(process.argv.includes('--dist') ? '../dist/' : '../site/',import.meta.url)));
 const types = {'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.json':'application/json','.jpg':'image/jpeg'};
 createServer(async (req,res)=>{
   try {

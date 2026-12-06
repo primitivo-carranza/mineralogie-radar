@@ -4,8 +4,11 @@ import { download } from './export.mjs';
 import { backend } from './backend.mjs';
 
 const $ = selector => document.querySelector(selector);
+const version = new URL(import.meta.url).searchParams.get('v');
 const read = async path => {
-  const response = await fetch(path);
+  const url = new URL(path,document.baseURI);
+  if (version) url.searchParams.set('v',version);
+  const response = await fetch(url,{signal:AbortSignal.timeout(12000)});
   if (!response.ok) throw new Error(String(response.status));
   return response.json();
 };
@@ -13,8 +16,11 @@ const main = $('#content');
 const dialog = $('#details');
 const languageIndex = {de:0,es:1,en:2};
 const languageSelector = $('#language');
-let lang = localStorage.getItem('radar-language');
-if (!Object.hasOwn(languageIndex,lang)) lang = 'es';
+let lang = 'es';
+try {
+  const preference = localStorage.getItem('radar-language');
+  if (Object.hasOwn(languageIndex,preference)) lang = preference;
+} catch { /* The radar can run without browser storage. */ }
 const pick = translations => translations?.[languageIndex[lang]] ?? '';
 const t = key => (lang === 'en' ? english[key] : pick(labels[key] ?? categories[key])) || key;
 const local = value => value && typeof value === 'object' ? value[lang] ?? value.es ?? value.de ?? '' : value ?? '';
@@ -32,7 +38,7 @@ const empty = () => '<p class="empty">' + e(t('empty')) + '</p>';
 const dl = fields => '<dl>' + fields.map(([key,value]) => '<dt>' + e(t(key)) + '</dt><dd>' + (value || e(t('unknown'))) + '</dd>').join('') + '</dl>';
 const exportButtons = () => ['csv','xlsx','json'].map(format => '<button data-export="' + format + '" aria-label="' + e(t('export') + ' ' + format.toUpperCase()) + '">' + format.toUpperCase() + '</button>').join('');
 const options = (values, chosen) => values.map(value => '<option value="' + e(value) + '"' + (chosen === value ? ' selected' : '') + '>' + e(t(value)) + '</option>').join('');
-let catalog, api, map, mapLibrary, weekly, people = [], pageRevision = 0;
+let catalog, api, map, mapLibrary, backendRequest, weeklyRequest, people = [], pageRevision = 0;
 
 function nav(route) {
   $('#nav').innerHTML = groups.map(([group,keys]) => '<p class="nav-group">' + e(pick(group)) + '</p>' + keys.map(key =>
@@ -247,6 +253,9 @@ function weeklySummary(week) {
 }
 async function renderHistory(revision) {
   main.innerHTML = renderHeader('history') + '<section class="panel">' + catalog.history.map(item=>'<p><time>'+e(item.date)+'</time> · '+e(local(item.description))+'</p>').join('') + '</section>';
+  weeklyRequest ??= read('./data/weekly.json').catch(()=>null);
+  const weekly = await weeklyRequest;
+  if (revision !== pageRevision) return;
   if (weekly) main.insertAdjacentHTML('beforeend','<section class="panel"><h2>'+e(t('weekly'))+'</h2>' +
     (weekly.history ?? [weekly]).map(week=>'<details><summary>'+e(week.date)+'</summary>'+weeklySummary(week)+
       '<ul>'+week.health.map(row=>'<li>'+link(row.url,new URL(row.url).hostname + new URL(row.url).pathname)+' · '+e(row.status || t('noResponse'))+'</li>').join('')+'</ul></details>').join('')+'</section>');
@@ -292,6 +301,13 @@ async function routePage() {
     else if (route === 'history') await renderHistory(revision);
     else if (route === 'privacy') privacy();
     else if (privateRoutes.has(route)) {
+      if (api === undefined) {
+        main.innerHTML = renderHeader(route) + notice(t('loading'));
+        backendRequest ??= read('./config.json').then(backend).catch(()=>null);
+        api = await backendRequest;
+        if (revision !== pageRevision) return;
+        nav(route);
+      }
       if (!api?.active()) { signIn(route); return; }
       main.innerHTML = renderHeader(route);
       const [profiles, contacts] = await Promise.all([api.people(),route === 'contacts' ? api.contacts() : []]);
@@ -312,7 +328,7 @@ $('#nav-toggle').onclick = event => {
 $('#skip').onclick = event => { event.preventDefault(); main.focus(); };
 languageSelector.onchange = () => {
   lang = languageSelector.value;
-  localStorage.setItem('radar-language',lang);
+  try { localStorage.setItem('radar-language',lang); } catch { /* Language persists for the open page. */ }
   routePage();
 };
 main.addEventListener('click',event=>{
@@ -329,10 +345,11 @@ window.addEventListener('hashchange',()=>{
   $('#nav-toggle').setAttribute('aria-expanded','false');
   if (catalog) void routePage().then(()=>main.focus());
 });
+nav(location.hash.slice(1).split('/')[0] || 'home');
 try {
-  const [data,config,report] = await Promise.all([read('./data/catalog.json'),read('./config.json').catch(()=>null),read('./data/weekly.json').catch(()=>null)]);
-  catalog=data;
-  api=backend(config);
-  weekly=report;
+  catalog=await read('./data/catalog.json');
   await routePage();
-} catch { nav('home'); main.innerHTML=notice(t('loadError')); }
+} catch {
+  main.innerHTML=notice(t('loadError'))+'<button id="retry-start">'+e(t('retry'))+'</button>';
+  $('#retry-start').onclick = () => location.reload();
+}

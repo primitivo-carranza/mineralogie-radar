@@ -20,6 +20,28 @@ try {
   await wait(page,'.hero');
   assert.match(await page.locator('h1').innerText(),/Hamburger Mineralien/);
   assert.equal(await page.locator('html').getAttribute('lang'),'es');
+
+  const restricted = await browser.newPage();
+  track(restricted);
+  const backgroundReads = [];
+  await restricted.addInitScript(() => {
+    Object.defineProperty(window,'localStorage',{get(){throw new DOMException('Storage blocked','SecurityError');}});
+  });
+  await restricted.route(/\/(?:config\.json|data\/weekly\.json)(?:\?|$)/,async route=>{
+    backgroundReads.push(route.request().url());
+    await route.abort();
+  });
+  await restricted.goto(base);
+  await wait(restricted,'.hero');
+  await restricted.getByLabel('Idioma').selectOption('en');
+  await restricted.getByRole('link',{name:'Open map',exact:false}).waitFor();
+  assert.deepEqual(backgroundReads,[]);
+
+  const broken = await browser.newPage();
+  await broken.route(/\/i18n\.mjs(?:\?|$)/,route=>route.abort());
+  await broken.goto(base);
+  await broken.getByRole('button',{name:'Recargar el radar',exact:true}).waitFor();
+  assert.match(await broken.locator('main').innerText(),/No se pudo iniciar el radar/);
   await page.getByLabel('Idioma').selectOption('en');
   await page.getByRole('link',{name:'Open map',exact:false}).waitFor();
   assert.equal(await page.locator('html').getAttribute('lang'),'en');
@@ -91,7 +113,7 @@ try {
   track(privatePage);
   const responses = { people:[{id:'p-001',profile:{title:'Cuenta de prueba',identity:'confirmed',city:'Hamburg'}}], contacts:[] };
   const secret = 'fixture-token';
-  await privatePage.route('**/config.json',route=>route.fulfill({json:{supabaseUrl:'https://demo.supabase.co',supabasePublishableKey:'sb_publishable_sample'}}));
+  await privatePage.route(/\/config\.json(?:\?|$)/,route=>route.fulfill({json:{supabaseUrl:'https://demo.supabase.co',supabasePublishableKey:'sb_publishable_sample'}}));
   await privatePage.route('https://demo.supabase.co/**',async route=>{
     const req = route.request(), url = new URL(req.url());
     const headers = {'access-control-allow-origin':'*','access-control-allow-headers':'apikey,authorization,content-type,prefer','access-control-allow-methods':'GET,POST,DELETE,OPTIONS'};
