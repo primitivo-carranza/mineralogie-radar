@@ -1,13 +1,13 @@
 {
   "date": "2026-12-06",
-  "summary": "Fuentes públicas accesibles: 38/40. Enlaces nuevos para revisión: 4 perfiles, 0 excursiones, 5 eventos, 0 ferias, 0 lugares y 35 publicaciones. 29/30 fichas con al menos una fuente accesible (Supabase). Accesibilidad y coincidencias automáticas pendientes de revisión editorial. Perfiles incorporados a la cola privada: 4.",
+  "summary": "Fuentes públicas accesibles: 38/40. Enlaces nuevos para revisión: 0 perfiles, 0 excursiones, 0 eventos, 0 ferias, 0 lugares y 0 publicaciones. 29/30 fichas con al menos una fuente accesible (Supabase). Accesibilidad y coincidencias automáticas pendientes de revisión editorial. Perfiles incorporados a la cola privada: 0.",
   "counts": {
-    "candidate": 4,
+    "candidate": 0,
     "trip": 0,
-    "event": 5,
+    "event": 0,
     "fair": 0,
     "site": 0,
-    "publication": 35
+    "publication": 0
   },
   "health": [
     {
@@ -214,14 +214,14 @@
   "history": [
     {
       "date": "2026-12-06",
-      "summary": "Fuentes públicas accesibles: 38/40. Enlaces nuevos para revisión: 4 perfiles, 0 excursiones, 5 eventos, 0 ferias, 0 lugares y 35 publicaciones. 29/30 fichas con al menos una fuente accesible (Supabase). Accesibilidad y coincidencias automáticas pendientes de revisión editorial. Perfiles incorporados a la cola privada: 4.",
+      "summary": "Fuentes públicas accesibles: 38/40. Enlaces nuevos para revisión: 0 perfiles, 0 excursiones, 0 eventos, 0 ferias, 0 lugares y 0 publicaciones. 29/30 fichas con al menos una fuente accesible (Supabase). Accesibilidad y coincidencias automáticas pendientes de revisión editorial. Perfiles incorporados a la cola privada: 0.",
       "counts": {
-        "candidate": 4,
+        "candidate": 0,
         "trip": 0,
-        "event": 5,
+        "event": 0,
         "fair": 0,
         "site": 0,
-        "publication": 35
+        "publication": 0
       },
       "health": [
         {
