@@ -1,13 +1,13 @@
 {
   "date": "2026-12-06",
-  "summary": "Fuentes públicas accesibles: 37/40. Enlaces nuevos para revisión: 22 perfiles, 9 excursiones, 9 eventos, 15 ferias, 4 lugares y 42 publicaciones. 0/0 fichas con al menos una fuente accesible (sin base de candidatos conectada). Accesibilidad y coincidencias automáticas pendientes de revisión editorial.",
+  "summary": "Fuentes públicas accesibles: 38/40. Enlaces nuevos para revisión: 4 perfiles, 0 excursiones, 5 eventos, 0 ferias, 0 lugares y 35 publicaciones. 29/30 fichas con al menos una fuente accesible (Supabase). Accesibilidad y coincidencias automáticas pendientes de revisión editorial. Perfiles incorporados a la cola privada: 4.",
   "counts": {
-    "candidate": 22,
-    "trip": 9,
-    "event": 9,
-    "fair": 15,
-    "site": 4,
-    "publication": 42
+    "candidate": 4,
+    "trip": 0,
+    "event": 5,
+    "fair": 0,
+    "site": 0,
+    "publication": 35
   },
   "health": [
     {
@@ -202,7 +202,7 @@
     },
     {
       "url": "https://www.uni-kiel.de/",
-      "status": 0,
+      "status": 200,
       "changed": false
     },
     {
@@ -214,14 +214,14 @@
   "history": [
     {
       "date": "2026-12-06",
-      "summary": "Fuentes públicas accesibles: 37/40. Enlaces nuevos para revisión: 22 perfiles, 9 excursiones, 9 eventos, 15 ferias, 4 lugares y 42 publicaciones. 0/0 fichas con al menos una fuente accesible (sin base de candidatos conectada). Accesibilidad y coincidencias automáticas pendientes de revisión editorial.",
+      "summary": "Fuentes públicas accesibles: 38/40. Enlaces nuevos para revisión: 4 perfiles, 0 excursiones, 5 eventos, 0 ferias, 0 lugares y 35 publicaciones. 29/30 fichas con al menos una fuente accesible (Supabase). Accesibilidad y coincidencias automáticas pendientes de revisión editorial. Perfiles incorporados a la cola privada: 4.",
       "counts": {
-        "candidate": 22,
-        "trip": 9,
-        "event": 9,
-        "fair": 15,
-        "site": 4,
-        "publication": 42
+        "candidate": 4,
+        "trip": 0,
+        "event": 5,
+        "fair": 0,
+        "site": 0,
+        "publication": 35
       },
       "health": [
         {
@@ -416,7 +416,7 @@
         },
         {
           "url": "https://www.uni-kiel.de/",
-          "status": 0,
+          "status": 200,
           "changed": false
         },
         {
