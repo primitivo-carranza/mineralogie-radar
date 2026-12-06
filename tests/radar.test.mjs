@@ -69,3 +69,13 @@ test('rejects missing project credentials, service keys and non-Supabase domains
   assert.equal(backend({supabaseUrl:'https://demo.supabase.co.attacker.test',supabasePublishableKey:'sb_publishable_x'}),null);
   assert.ok(backend({supabaseUrl:'https://demo.supabase.co',supabasePublishableKey:'sb_publishable_x'}));
 });
+test('a successful PostgREST upsert can return an empty HTTP 201 response', async (t) => {
+  const api=backend({supabaseUrl:'https://demo.supabase.co',supabasePublishableKey:'sb_publishable_x'});
+  const fetch=t.mock.method(globalThis,'fetch');
+  fetch.mock.mockImplementationOnce(async()=>Response.json({access_token:'fixture',expires_at:Math.floor(Date.now()/1000)+3600,user:{id:'fixture'}}),0);
+  fetch.mock.mockImplementationOnce(async()=>Response.json(true),1);
+  fetch.mock.mockImplementationOnce(async()=>new Response(null,{status:201}),2);
+  await api.login('fixture@example.org','fixture');
+  assert.equal(await api.save({owner_id:'fixture',person_id:'p-001'}),null);
+  assert.equal(fetch.mock.callCount(),3);
+});

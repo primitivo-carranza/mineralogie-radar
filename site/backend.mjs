@@ -9,7 +9,8 @@ export function backend(config) {
     if (prefer) headers.Prefer = prefer;
     const response = await fetch(config.supabaseUrl + path, { method, headers, body: body === undefined ? undefined : JSON.stringify(body), cache: 'no-store' });
     if (!response.ok) throw new Error(String(response.status));
-    return response.status === 204 ? null : response.json();
+    const result = await response.text();
+    return result ? JSON.parse(result) : null;
   }
   async function rest(path, options = {}) {
     if (!session) throw new Error('401');

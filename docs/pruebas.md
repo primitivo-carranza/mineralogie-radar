@@ -29,3 +29,11 @@ Leaflet cargó el mapa real de OpenStreetMap con atribución. Se probaron la act
 ## Despliegue de GitHub Pages
 
 Se comprobó la generación de la carpeta de publicación. La verificación en GitHub debe incluir el workflow, la carga desde la ruta de proyecto y el acceso a la página y sus recursos públicos por HTTPS.
+
+## Integración alojada con Supabase
+
+Se cargaron 30 fichas privadas y 29 registros públicos. Dos cuentas temporales iniciaron sesión con Supabase Auth y guardaron notas distintas sobre el mismo perfil. Cada cuenta recuperó su propia nota tras cerrar sesión y volver a entrar, y la escritura con el identificador de la otra cuenta fue rechazada. Una petición anónima tampoco pudo leer las fichas ni la cola.
+
+La vigilancia de GitHub Actions consultó 38 de 40 fuentes y añadió cuatro propuestas a la cola privada. Las dos cuentas pudieron leer las propuestas y una reinserción desde la cuenta de vigilancia no duplicó el registro. [Ejecución de vigilancia](https://github.com/primitivo-carranza/mineralogie-radar/actions/runs/47675345582)
+
+La prueba alojada detectó que un guardado correcto de PostgREST puede responder con HTTP 201 sin cuerpo. Se corrigió el cliente y se añadió una prueba de regresión. La ejecución que pobló la cola guardó el informe en Git, aunque el paso de Pages falló al localizar el artefacto. El flujo de Pages ahora compila y publica en trabajos separados.
