@@ -29,6 +29,8 @@ try {
   await db.exec(priv);
   assert.equal((await read('select count(*)::int as n from public.catalog_history'))[0].n,baseline);
   assert.equal((await read('select count(*)::int as n from public.candidates'))[0].n,30);
+  await db.exec(`insert into public.candidates(id,identity_key,profile) values
+    ('p-999','historical-test-fixture','{"title":"Historical test fixture","identity":"historical","verified":"2026-12-06","sources":["https://example.org/fixture"]}')`);
   await db.exec(`insert into public.radar_members values ('${a}'),('${b}');`);
   await db.exec(`insert into public.radar_watchers values ('${b}');`);
   await role('anon');
@@ -41,10 +43,10 @@ try {
   assert.equal((await read('select * from contact_records')).length,0);
   await assert.rejects(db.exec(`insert into contact_records(owner_id,person_id) values ('${c}','p-001')`),/row-level security/);
   await role('authenticated',a);
-  assert.equal((await read('select * from candidates')).length,30);
+  assert.equal((await read('select * from candidates')).length,31);
   await assert.rejects(db.exec("insert into candidate_review(url,title,source_id) values ('https://example.org/candidate','Candidate Example','uhh')"),/row-level security/);
   await assert.rejects(db.exec(`insert into contact_records(owner_id,person_id) values ('${b}','p-001')`),/row-level security/);
-  await assert.rejects(db.exec(`insert into contact_records(owner_id,person_id) values ('${a}','p-028')`),/row-level security/);
+  await assert.rejects(db.exec(`insert into contact_records(owner_id,person_id) values ('${a}','p-999')`),/row-level security/);
   await db.exec(`insert into contact_records(owner_id,person_id,notes) values ('${a}','p-001','one')`);
   await db.exec(`insert into contact_records(owner_id,person_id,notes) values ('${a}','p-001','two') on conflict (owner_id,person_id)
     do update set owner_id=excluded.owner_id, person_id=excluded.person_id, notes=excluded.notes`);

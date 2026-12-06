@@ -7,7 +7,8 @@
       "city": "Hamburg",
       "description": {
         "es": "Área de Ciencias del Sistema Tierra.",
-        "de": "Fachbereich Erdsystemwissenschaften."
+        "de": "Fachbereich Erdsystemwissenschaften.",
+        "en": "Department of Earth System Sciences."
       },
       "sources": [
         "https://www.geo.uni-hamburg.de/"
@@ -21,7 +22,8 @@
       "city": "Hamburg",
       "description": {
         "es": "Directorio y grupos de investigación en mineralogía.",
-        "de": "Personen und Forschungsgruppen der Mineralogie."
+        "de": "Personen und Forschungsgruppen der Mineralogie.",
+        "en": "Mineralogy directory and research groups."
       },
       "sources": [
         "https://www.geo.uni-hamburg.de/mineralogie/mitarbeiter.html"
@@ -35,7 +37,8 @@
       "city": "Hamburg",
       "description": {
         "es": "Grupo de micropaleontología y paleoambientes.",
-        "de": "Arbeitsgruppe für Mikropaläontologie und Paläoumwelten."
+        "de": "Arbeitsgruppe für Mikropaläontologie und Paläoumwelten.",
+        "en": "Micropalaeontology and palaeoenvironment research group."
       },
       "sources": [
         "https://www.geo.uni-hamburg.de/geologie/personen/arbeitsgruppe-mikropalaeontologie.html"
@@ -49,7 +52,8 @@
       "city": "Kiel",
       "description": {
         "es": "Universidad de referencia regional.",
-        "de": "Universität in der Region."
+        "de": "Universität in der Region.",
+        "en": "Regional university."
       },
       "sources": [
         "https://www.uni-kiel.de/"
@@ -63,7 +67,8 @@
       "city": "Hamburg",
       "description": {
         "es": "Excursiones, recolección y sesiones de identificación de muestras.",
-        "de": "Exkursionen, Sammeln und gemeinsame Fundbestimmung."
+        "de": "Exkursionen, Sammeln und gemeinsame Fundbestimmung.",
+        "en": "Field trips, collecting and specimen identification sessions."
       },
       "sources": [
         "https://nwv-hamburg.de/arbeitsgruppen/geologische-gruppe/"
@@ -77,7 +82,8 @@
       "city": "",
       "description": {
         "es": "Asociación de amigos de la mineralogía y la geología.",
-        "de": "Vereinigung der Freunde der Mineralogie und Geologie."
+        "de": "Vereinigung der Freunde der Mineralogie und Geologie.",
+        "en": "Association for mineralogy and geology enthusiasts."
       },
       "sources": [
         "https://vfmg.de/"
@@ -91,7 +97,8 @@
       "city": "",
       "description": {
         "es": "Sociedad para el estudio de bloques erráticos y sus fósiles.",
-        "de": "Gesellschaft zur Erforschung von Geschieben und ihren Fossilien."
+        "de": "Gesellschaft zur Erforschung von Geschieben und ihren Fossilien.",
+        "en": "Society for the study of glacial erratics and their fossils."
       },
       "sources": [
         "https://www.geschiebekunde.de/"
@@ -105,7 +112,8 @@
       "city": "Hannover",
       "description": {
         "es": "Grupo regional de paleontología.",
-        "de": "Regionaler Arbeitskreis für Paläontologie."
+        "de": "Regionaler Arbeitskreis für Paläontologie.",
+        "en": "Regional palaeontology group."
       },
       "sources": [
         "https://www.ap-h.de/"
@@ -119,7 +127,8 @@
       "city": "Hamburg",
       "description": {
         "es": "Colección de minerales, meteoritos y gemas. Grindelallee 48.",
-        "de": "Sammlung von Mineralien, Meteoriten und Edelsteinen. Grindelallee 48."
+        "de": "Sammlung von Mineralien, Meteoriten und Edelsteinen. Grindelallee 48.",
+        "en": "Collection of minerals, meteorites and gems at Grindelallee 48."
       },
       "sources": [
         "https://hamburg.leibniz-lib.de/de/besuch/mineralogie.html",
@@ -133,15 +142,18 @@
       ],
       "access": {
         "es": "Entrada del edificio Grindelallee 48; consulta el horario del museo.",
-        "de": "Gebäudeeingang Grindelallee 48; Öffnungszeiten des Museums beachten."
+        "de": "Gebäudeeingang Grindelallee 48; Öffnungszeiten des Museums beachten.",
+        "en": "Entrance at Grindelallee 48. Check the museum opening hours."
       },
       "restriction": {
         "es": "Exposición. Las muestras pertenecen a la colección.",
-        "de": "Ausstellung. Die Stücke sind Teil der Sammlung."
+        "de": "Ausstellung. Die Stücke sind Teil der Sammlung.",
+        "en": "Exhibition. Specimens belong to the collection."
       },
       "specimens": {
         "es": "Minerales, meteoritos y gemas.",
-        "de": "Mineralien, Meteoriten und Edelsteine."
+        "de": "Mineralien, Meteoriten und Edelsteine.",
+        "en": "Minerals, meteorites and gems."
       }
     },
     {
@@ -151,7 +163,8 @@
       "city": "Hamburg",
       "description": {
         "es": "Exposición de geología y paleontología. Consulta la información de visita vigente.",
-        "de": "Geologisch-paläontologische Ausstellung. Aktuelle Besuchsinformationen beachten."
+        "de": "Geologisch-paläontologische Ausstellung. Aktuelle Besuchsinformationen beachten.",
+        "en": "Geology and palaeontology exhibition. Check the current visitor information."
       },
       "sources": [
         "https://hamburg.leibniz-lib.de/de/besuch/geologie-palaeontologie.html"
@@ -165,7 +178,8 @@
       "city": "Klein Nordende",
       "description": {
         "es": "Antigua cantera y geotopo nacional con afloramientos pérmicos.",
-        "de": "Ehemaliger Steinbruch und Nationaler Geotop mit Perm-Aufschlüssen."
+        "de": "Ehemaliger Steinbruch und Nationaler Geotop mit Perm-Aufschlüssen.",
+        "en": "Former quarry and National Geosite with Permian outcrops."
       },
       "sources": [
         "https://www.dggv.de/geotope/geologie-der-kalkgrube-lieth/",
@@ -180,15 +194,18 @@
       ],
       "access": {
         "es": "Visita por los itinerarios señalizados. El marcador indica la entrada pública publicada por DGGV.",
-        "de": "Besuch auf markierten Wegen. Die Markierung zeigt den von der DGGV angegebenen öffentlichen Eingang."
+        "de": "Besuch auf markierten Wegen. Die Markierung zeigt den von der DGGV angegebenen öffentlichen Eingang.",
+        "en": "Follow the marked paths. The marker shows the public entrance listed by DGGV."
       },
       "restriction": {
         "es": "Reserva natural. No recolectar sin autorización expresa de la autoridad competente.",
-        "de": "Naturschutzgebiet. Sammeln nur mit ausdrücklicher Genehmigung der zuständigen Stelle."
+        "de": "Naturschutzgebiet. Sammeln nur mit ausdrücklicher Genehmigung der zuständigen Stelle.",
+        "en": "Nature reserve. Collect only with explicit permission from the relevant authority."
       },
       "specimens": {
         "es": "Estratos del Pérmico y bloques erráticos del jardín de la entrada.",
-        "de": "Perm-Schichten und Findlinge im Findlingsgarten."
+        "de": "Perm-Schichten und Findlinge im Findlingsgarten.",
+        "en": "Permian strata and glacial erratics in the entrance garden."
       }
     },
     {
@@ -198,7 +215,8 @@
       "city": "Lägerdorf",
       "description": {
         "es": "Cantera activa de creta. El acceso es mediante visitas del operador.",
-        "de": "Aktiver Kreideabbau. Zugang im Rahmen von Werksführungen."
+        "de": "Aktiver Kreideabbau. Zugang im Rahmen von Werksführungen.",
+        "en": "Active chalk quarry. Access is available on tours organized by the operator."
       },
       "sources": [
         "https://www.holcim.de/werksfuehrung-laegerdorf"
@@ -212,7 +230,8 @@
       "city": "Hamburg",
       "description": {
         "es": "Feria de minerales, fósiles y gemas. Edición 2026.",
-        "de": "Messe für Mineralien, Fossilien und Edelsteine. Ausgabe 2026."
+        "de": "Messe für Mineralien, Fossilien und Edelsteine. Ausgabe 2026.",
+        "en": "Mineral, fossil and gem fair, 2026 edition."
       },
       "sources": [
         "https://www.minerale-messe.de/besucherinfo.html"
@@ -228,7 +247,8 @@
       "city": "Hamburg",
       "description": {
         "es": "Cita anunciada a las 18:00. Confirma la sede con la organización.",
-        "de": "Angekündigter Termin um 18 Uhr. Veranstaltungsort beim Verein prüfen."
+        "de": "Angekündigter Termin um 18 Uhr. Veranstaltungsort beim Verein prüfen.",
+        "en": "Announced for 6 p.m. Confirm the venue with the organizer."
       },
       "sources": [
         "https://nwv-hamburg.de/arbeitsgruppen/geologische-gruppe/"
@@ -244,7 +264,8 @@
       "city": "Hamburg",
       "description": {
         "es": "Actividad del NWV anunciada a las 18:00.",
-        "de": "NWV-Veranstaltung, angekündigt um 18 Uhr."
+        "de": "NWV-Veranstaltung, angekündigt um 18 Uhr.",
+        "en": "NWV event announced for 6 p.m."
       },
       "sources": [
         "https://nwv-hamburg.de/arbeitsgruppen/geologische-gruppe/"
@@ -260,7 +281,8 @@
       "city": "Lägerdorf",
       "description": {
         "es": "Excursión T4. Inscripción con el organizador.",
-        "de": "Tagesexkursion T4. Anmeldung beim Veranstalter."
+        "de": "Tagesexkursion T4. Anmeldung beim Veranstalter.",
+        "en": "Field trip T4. Register with the organizer."
       },
       "sources": [
         "https://geologisch-erleben.de/anmeldef.htm"
@@ -276,7 +298,8 @@
       "city": "Bremen",
       "description": {
         "es": "Excursión T5. Lugar exacto mediante el organizador.",
-        "de": "Tagesexkursion T5. Treffpunkt beim Veranstalter erfragen."
+        "de": "Tagesexkursion T5. Treffpunkt beim Veranstalter erfragen.",
+        "en": "Field trip T5. Ask the organizer for the exact meeting point."
       },
       "sources": [
         "https://geologisch-erleben.de/anmeldef.htm"
@@ -292,7 +315,8 @@
       "city": "Hamburg",
       "description": {
         "es": "Excursión T10. Inscripción con el organizador.",
-        "de": "Tagesexkursion T10. Anmeldung beim Veranstalter."
+        "de": "Tagesexkursion T10. Anmeldung beim Veranstalter.",
+        "en": "Field trip T10. Register with the organizer."
       },
       "sources": [
         "https://geologisch-erleben.de/anmeldef.htm"
@@ -308,7 +332,8 @@
       "city": "Hamburg",
       "description": {
         "es": "Proyecto de coleccionistas de fósiles de Hamburgo.",
-        "de": "Projekt Hamburger Fossiliensammler."
+        "de": "Projekt Hamburger Fossiliensammler.",
+        "en": "A project by fossil collectors in Hamburg."
       },
       "sources": [
         "https://gratis-4475447.webadorsite.com/"
@@ -322,7 +347,8 @@
       "city": "",
       "description": {
         "es": "Foro y materiales sobre fósiles.",
-        "de": "Forum und Beiträge zu Fossilien."
+        "de": "Forum und Beiträge zu Fossilien.",
+        "en": "Fossil forum and resources."
       },
       "sources": [
         "https://www.steinkern.de/"
@@ -336,7 +362,8 @@
       "city": "",
       "description": {
         "es": "Comunidad y base de datos de mineralogía.",
-        "de": "Community und mineralogische Datenbank."
+        "de": "Community und mineralogische Datenbank.",
+        "en": "Mineralogy community and database."
       },
       "sources": [
         "https://www.mineralienatlas.de/"
@@ -350,7 +377,8 @@
       "city": "",
       "description": {
         "es": "Base de datos mineralógica y de localidades.",
-        "de": "Datenbank zu Mineralien und Fundorten."
+        "de": "Datenbank zu Mineralien und Fundorten.",
+        "en": "Database of minerals and localities."
       },
       "sources": [
         "https://www.mindat.org/"
@@ -364,7 +392,8 @@
       "city": "Hamburg",
       "description": {
         "es": "Inventario geoturístico del servicio geológico de Hamburgo.",
-        "de": "Geotouristisches Verzeichnis des Geologischen Landesamts Hamburg."
+        "de": "Geotouristisches Verzeichnis des Geologischen Landesamts Hamburg.",
+        "en": "Geotourism inventory from the Hamburg geological survey."
       },
       "sources": [
         "https://archiv.transparenz.hamburg.de/hmbtgarchive/HMDK/trefferanzeige_236904_snap_40.HTML"
@@ -378,7 +407,8 @@
       "city": "Hamburg",
       "description": {
         "es": "Publicación de Alf Grube en la serie científica del NWV.",
-        "de": "Publikation von Alf Grube in der wissenschaftlichen Reihe des NWV."
+        "de": "Publikation von Alf Grube in der wissenschaftlichen Reihe des NWV.",
+        "en": "Publication by Alf Grube in the NWV scientific series."
       },
       "sources": [
         "https://nwv-hamburg.de/wp-content/uploads/2024/05/Verhandlungen-48_Grube.pdf"
@@ -392,7 +422,8 @@
       "city": "Hamburg",
       "description": {
         "es": "Tesis de Stylianos Aspiotis sobre alteración y cristaloquímica de minerales.",
-        "de": "Dissertation von Stylianos Aspiotis zur Verwitterung und Kristallchemie gesteinsbildender Minerale."
+        "de": "Dissertation von Stylianos Aspiotis zur Verwitterung und Kristallchemie gesteinsbildender Minerale.",
+        "en": "Thesis by Stylianos Aspiotis on mineral weathering and crystal chemistry."
       },
       "sources": [
         "https://ediss.sub.uni-hamburg.de/handle/ediss/10334"
@@ -406,7 +437,8 @@
       "city": "Stolpe",
       "description": {
         "es": "Museo con colecciones paleontológicas y geológicas al sur de Kiel.",
-        "de": "Museum mit paläontologischen und geologischen Sammlungen südlich von Kiel."
+        "de": "Museum mit paläontologischen und geologischen Sammlungen südlich von Kiel.",
+        "en": "Museum with palaeontological and geological collections south of Kiel."
       },
       "sources": [
         "https://www.urzeithof.de/",
@@ -420,15 +452,18 @@
       ],
       "access": {
         "es": "Consulta los horarios y entradas del museo.",
-        "de": "Öffnungszeiten und Eintritt beim Museum prüfen."
+        "de": "Öffnungszeiten und Eintritt beim Museum prüfen.",
+        "en": "Check opening hours and admission with the museum."
       },
       "restriction": {
         "es": "Exposición. Las muestras pertenecen a la colección.",
-        "de": "Ausstellung. Die Stücke sind Teil der Sammlung."
+        "de": "Ausstellung. Die Stücke sind Teil der Sammlung.",
+        "en": "Exhibition. Specimens belong to the collection."
       },
       "specimens": {
         "es": "Fósiles y muestras geológicas.",
-        "de": "Fossilien und geologische Sammlungsstücke."
+        "de": "Fossilien und geologische Sammlungsstücke.",
+        "en": "Fossils and geological specimens."
       }
     },
     {
@@ -438,7 +473,8 @@
       "city": "Bad Segeberg",
       "description": {
         "es": "Geotopo y punto de visita de la cueva del Kalkberg.",
-        "de": "Geotop und Besucherpunkt der Kalkberghöhle."
+        "de": "Geotop und Besucherpunkt der Kalkberghöhle.",
+        "en": "Geosite and visitor point for Kalkberg Cave."
       },
       "sources": [
         "https://www.dggv.de/geotope/kalkberg-bad-segeberg-hoehlenfuehrung-3/",
@@ -452,15 +488,18 @@
       ],
       "access": {
         "es": "Punto de visita publicado. Acceso a la cueva según el programa del operador.",
-        "de": "Veröffentlichter Besucherpunkt. Höhlenzugang nach Programm des Betreibers."
+        "de": "Veröffentlichter Besucherpunkt. Höhlenzugang nach Programm des Betreibers.",
+        "en": "Published visitor point. Cave access follows the operator’s schedule."
       },
       "restriction": {
         "es": "Visita guiada. No retirar muestras.",
-        "de": "Geführter Besuch. Keine Proben entnehmen."
+        "de": "Geführter Besuch. Keine Proben entnehmen.",
+        "en": "Guided visit. Do not remove specimens."
       },
       "specimens": {
         "es": "Yeso y anhidrita del domo salino.",
-        "de": "Gips und Anhydrit des Salzstocks."
+        "de": "Gips und Anhydrit des Salzstocks.",
+        "en": "Gypsum and anhydrite from the salt dome."
       }
     },
     {
@@ -470,7 +509,8 @@
       "city": "Timmendorfer Strand / Niendorf",
       "description": {
         "es": "Excursión celebrada en 2025. Se conserva el punto de encuentro público como referencia histórica.",
-        "de": "Exkursion aus dem Jahr 2025. Der öffentliche Treffpunkt bleibt als historische Referenz verzeichnet."
+        "de": "Exkursion aus dem Jahr 2025. Der öffentliche Treffpunkt bleibt als historische Referenz verzeichnet.",
+        "en": "Field trip held in 2025. The public meeting point is retained as a historical reference."
       },
       "sources": [
         "https://www.dggv.de/geotope/steine-fossilien-und-meer-2/"
@@ -485,15 +525,18 @@
       ],
       "access": {
         "es": "Tramo de playa. El anuncio corresponde a una excursión pasada.",
-        "de": "Strandabschnitt. Die Ankündigung bezieht sich auf eine vergangene Exkursion."
+        "de": "Strandabschnitt. Die Ankündigung bezieht sich auf eine vergangene Exkursion.",
+        "en": "Beach section. The listing refers to a past field trip."
       },
       "restriction": {
         "es": "El anuncio no otorga permiso de recolección. Consulta la señalización local.",
-        "de": "Die Ankündigung erteilt keine Sammelerlaubnis. Örtliche Hinweise beachten."
+        "de": "Die Ankündigung erteilt keine Sammelerlaubnis. Örtliche Hinweise beachten.",
+        "en": "The listing does not grant collecting permission. Check local signs."
       },
       "specimens": {
         "es": "Tema de la excursión: fósiles, sedimentos y cantos de playa.",
-        "de": "Thema der Exkursion: Fossilien, Sedimente und Strandgerölle."
+        "de": "Thema der Exkursion: Fossilien, Sedimente und Strandgerölle.",
+        "en": "Field trip topics: fossils, sediments and beach pebbles."
       }
     },
     {
@@ -503,7 +546,8 @@
       "city": "Hamburg",
       "description": {
         "es": "Trabajo de descripción mineralógica con participación de Malcherek, Mihailova y Schlüter.",
-        "de": "Mineralogische Erstbeschreibung unter Beteiligung von Malcherek, Mihailova und Schlüter."
+        "de": "Mineralogische Erstbeschreibung unter Beteiligung von Malcherek, Mihailova und Schlüter.",
+        "en": "Description of a mineral co-authored by Malcherek, Mihailova and Schlüter."
       },
       "sources": [
         "https://doi.org/10.1180/mgm.2025.10157",
@@ -722,15 +766,28 @@
     ]
   ],
   "coverage": [
-    "Hamburg", "Norderstedt", "Ahrensburg", "Pinneberg", "Wedel", "Lüneburg",
-    "Stade", "Buxtehude", "Lübeck", "Kiel", "Neumünster", "Bremen", "Hannover", "Flensburg"
+    "Hamburg",
+    "Norderstedt",
+    "Ahrensburg",
+    "Pinneberg",
+    "Wedel",
+    "Lüneburg",
+    "Stade",
+    "Buxtehude",
+    "Lübeck",
+    "Kiel",
+    "Neumünster",
+    "Bremen",
+    "Hannover",
+    "Flensburg"
   ],
   "history": [
     {
       "date": "2026-12-06",
       "description": {
         "es": "Carga inicial del catálogo y registro de fuentes de vigilancia.",
-        "de": "Erster Katalogimport und Anlage der Beobachtungsquellen."
+        "de": "Erster Katalogimport und Anlage der Beobachtungsquellen.",
+        "en": "Initial catalog import and setup of monitoring sources."
       }
     }
   ]

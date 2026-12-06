@@ -2,7 +2,7 @@
 
 Radar personal de mineralogía y paleontología para Hamburgo y el norte de Alemania · RAD-MF-HH-001.
 
-Sitio estático bilingüe para GitHub Pages. Directorio privado y seguimiento persistente mediante Supabase. Cartografía Leaflet con teselas de OpenStreetMap.
+Sitio estático en castellano, inglés y alemán para GitHub Pages. Directorio privado y seguimiento persistente mediante Supabase. Cartografía Leaflet con teselas de OpenStreetMap.
 
 - [Manual de usuario](docs/manual.md)
 - [Arquitectura y puesta en marcha](docs/tecnica.md)

@@ -4,6 +4,7 @@ import { readFile } from 'node:fs/promises';
 import { filterRecords, score, weights, localDate, safeUrl, sourcesHtml } from '../site/model.mjs';
 import { csv, workbook } from '../site/export.mjs';
 import { backend } from '../site/backend.mjs';
+import { categories, labels, english } from '../site/i18n.mjs';
 import { extractLinks, knownCandidate } from '../scripts/watch.mjs';
 const catalog = JSON.parse(await readFile(new URL('../site/data/catalog.json',import.meta.url)));
 test('public IDs, references, source registry, metadata and coordinates are consistent', () => {
@@ -14,15 +15,21 @@ test('public IDs, references, source registry, metadata and coordinates are cons
   assert.equal(new Set(catalog.sources.map(r=>r.url)).size,catalog.sources.length);
   for (const [from,to] of catalog.relations) assert.ok(ids.has(from)&&ids.has(to)&&from!==to);
   for (const r of catalog.records) {
-    assert.ok(r.title && r.description.de && r.description.es && r.sources.length);
+    assert.ok(r.title && r.description.de && r.description.es && r.description.en && r.sources.length);
     assert.ok(r.sources.every(safeUrl));
     assert.match(r.verified,/^\d{4}-\d{2}-\d{2}$/);
     if (r.start) assert.ok(r.start<=r.end);
     if (r.layers) {
       assert.ok(Number.isFinite(r.lat)&&Math.abs(r.lat)<=90&&Number.isFinite(r.lon)&&Math.abs(r.lon)<=180);
       assert.ok(r.access.es&&r.access.de&&r.restriction.es&&r.restriction.de&&r.specimens.es&&r.specimens.de);
+      assert.ok(r.access.en&&r.restriction.en&&r.specimens.en);
     }
     for (const key of ['profile','criteria','email','phone','meetings','notes','willingness']) assert.ok(!(key in r));
+  }
+});
+test('every interface label and route has a translation in all three languages', () => {
+  for (const [key, translations] of Object.entries({...categories,...labels})) {
+    assert.ok(translations[0]&&translations[1]&&english[key],key);
   }
 });
 test('unknown scoring evidence stays unknown without inflating the result', () => {

@@ -19,9 +19,19 @@ try {
   await page.goto(base);
   await wait(page,'.hero');
   assert.match(await page.locator('h1').innerText(),/Hamburger Mineralien/);
+  assert.equal(await page.locator('html').getAttribute('lang'),'es');
+  await page.getByLabel('Idioma').selectOption('en');
+  await page.getByRole('link',{name:'Open map',exact:false}).waitFor();
+  assert.equal(await page.locator('html').getAttribute('lang'),'en');
+  await page.reload();
+  await page.getByRole('link',{name:'Open map',exact:false}).waitFor();
+  assert.equal(await page.locator('html').getAttribute('lang'),'en');
+  await page.getByLabel('Language',{exact:true}).selectOption('de');
+  await page.getByRole('link',{name:'Karte öffnen',exact:false}).waitFor();
+  assert.equal(await page.locator('html').getAttribute('lang'),'de');
   assert.equal(await page.locator('.hero img').evaluate(img=>img.complete&&img.naturalWidth>0),true);
   await screenshot(page,'desktop.png');
-  await page.getByRole('button',{name:'ES',exact:true}).click();
+  await page.getByLabel('Sprache',{exact:true}).selectOption('es');
   assert.equal(await page.locator('html').getAttribute('lang'),'es');
   await page.getByRole('link',{name:'Excursiones y calendario'}).click();
   await page.locator('#query').fill('hamburg geologisch');
@@ -65,7 +75,7 @@ try {
   await screenshot(mobile,'mobile.png');
   assert.equal(await mobile.locator('body').evaluate(body=>body.scrollWidth<=innerWidth),true);
   await mobile.locator('#nav-toggle').click();
-  await mobile.getByRole('link',{name:'Museen & Sammlungen',exact:true}).click();
+  await mobile.getByRole('link',{name:'Museos y colecciones',exact:true}).click();
   await wait(mobile,'#results article');
   assert.equal(await mobile.locator('#navigation').isVisible(),false);
 
@@ -101,6 +111,7 @@ try {
   });
   await privatePage.goto(base+'#people');
   await wait(privatePage,'#login');
+  await privatePage.getByLabel('Idioma',{exact:true}).selectOption('de');
   await privatePage.locator('[name=email]').fill('fixture@example.org');
   await privatePage.locator('[name=password]').fill('Fixture-only-Password');
   await privatePage.locator('#login button').click();

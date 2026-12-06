@@ -1,4 +1,4 @@
-import { categories, labels } from './i18n.mjs';
+import { categories, labels, english } from './i18n.mjs';
 import { escape as e, filterRecords, localDate, safeUrl, score, sourcesHtml } from './model.mjs';
 import { download } from './export.mjs';
 import { backend } from './backend.mjs';
@@ -11,15 +11,18 @@ const read = async path => {
 };
 const main = $('#content');
 const dialog = $('#details');
-let lang = localStorage.getItem('radar-language') === 'es' ? 'es' : 'de';
-const pick = pair => pair?.[lang === 'es' ? 1 : 0] ?? '';
-const t = key => pick(labels[key] ?? categories[key]) || key;
-const local = value => value?.[lang] ?? value ?? '';
+const languageIndex = {de:0,es:1,en:2};
+const languageSelector = $('#language');
+let lang = localStorage.getItem('radar-language');
+if (!Object.hasOwn(languageIndex,lang)) lang = 'es';
+const pick = translations => translations?.[languageIndex[lang]] ?? '';
+const t = key => (lang === 'en' ? english[key] : pick(labels[key] ?? categories[key])) || key;
+const local = value => value && typeof value === 'object' ? value[lang] ?? value.es ?? value.de ?? '' : value ?? '';
 const link = (url, name) => safeUrl(url) ? '<a href="' + e(safeUrl(url)) + '" target="_blank" rel="noopener noreferrer">' + e(name) + '</a>' : '';
 const groups = [
-  [['Entdecken','Explorar'], ['home','map','trips','fairs','quarries']],
-  [['Verzeichnis','Directorio'], ['associations','institutions','museums','communities','bibliography','research']],
-  [['Radar','Radar'], ['people','contacts','history','sources']]
+  [['Entdecken','Explorar','Explore'], ['home','map','trips','fairs','quarries']],
+  [['Verzeichnis','Directorio','Directory'], ['associations','institutions','museums','communities','bibliography','research']],
+  [['Radar','Radar','Radar'], ['people','contacts','history','sources']]
 ];
 const layers = ['mineralSites','fossilSites','mines','quarryLayer','museums','associations','fairs','trips'];
 const privateRoutes = new Set(['people','contacts']);
@@ -35,12 +38,15 @@ function nav(route) {
   $('#nav').innerHTML = groups.map(([group,keys]) => '<p class="nav-group">' + e(pick(group)) + '</p>' + keys.map(key =>
     '<a href="#' + key + '"' + (key === route ? ' aria-current="page"' : '') + '><i aria-hidden="true">' + categories[key][2] + '</i>' + e(t(key)) + '</a>').join('')).join('');
   document.documentElement.lang = lang;
+  $('#nav').setAttribute('aria-label',t('navigation'));
+  $('#brand-name').textContent = t('brand');
+  $('#language-label').textContent = t('language');
+  languageSelector.value = lang;
   $('#nav-toggle').textContent = t('menu');
   $('#logout').textContent = t('logout');
   $('#logout').hidden = !api?.active();
   $('#skip').textContent = t('skip');
   $('#privacy-link').textContent = t('privacy');
-  document.querySelectorAll('[data-lang]').forEach(button => button.setAttribute('aria-pressed',String(button.dataset.lang === lang)));
 }
 function card(record, kind = record.kind) {
   const tagline = [record.city, kind === 'people' ? t(record.identity) : t(kind)].filter(Boolean).join(' · ');
@@ -119,7 +125,7 @@ async function renderMap(revision) {
   const records = catalog.records.filter(r=>r.layers?.length);
   main.innerHTML = renderHeader('map',t('mapHint')) + '<div class="toolbar" id="map-layers" role="group" aria-label="'+e(t('layers'))+'">' +
     layers.map(key=>'<label class="layer"><input type="checkbox" value="'+key+'" checked> '+e(t(key))+'</label>').join('') +
-    '<button id="activate-tiles">'+e(pick(['OpenStreetMap laden','Cargar OpenStreetMap']))+'</button></div><div id="map" aria-label="'+e(t('map'))+'"></div><div id="map-results"></div>';
+    '<button id="activate-tiles">'+e(t('activateMap'))+'</button></div><div id="map" aria-label="'+e(t('map'))+'"></div><div id="map-results"></div>';
   const list = $('#map-results');
   let group, L;
   const update = () => {
@@ -176,7 +182,16 @@ function renderContacts(contacts, selected) {
   const person = eligible.some(row=>row.id===selected) ? selected : eligible[0]?.id;
   main.innerHTML = renderHeader('contacts',t('consent'));
   if (!person) { main.innerHTML += empty(); return; }
-  const record = contacts.find(row=>row.person_id===person) ?? {};
+  const savedContacts = new Map(contacts.map(row=>[row.person_id,row]));
+  const record = savedContacts.get(person) ?? {};
+  const tracked = eligible.filter(row=>savedContacts.has(row.id));
+  if (tracked.length) {
+    main.insertAdjacentHTML('beforeend','<section class="panel"><details><summary>'+e(t('tracked'))+' ('+tracked.length+')</summary><ul class="follow-up-list">'+
+      tracked.map(row=>{
+        const contact=savedContacts.get(row.id);
+        return '<li><a href="#contacts/'+e(row.id)+'">'+e(row.title)+'</a> · '+e(t(contact.state))+' · '+e(t(contact.willingness))+'</li>';
+      }).join('')+'</ul></details></section>');
+  }
   main.insertAdjacentHTML('beforeend','<section class="panel"><form id="contact"><div class="form-grid"><label>' + e(t('person')) +
     '<select name="person">' + eligible.map(row=>'<option value="'+e(row.id)+'"'+(row.id===person?' selected':'')+'>'+e(row.title)+'</option>').join('') +
     '</select></label><label>' + e(t('status')) + '<select name="state">' + options(['new','contacted','replied'],record.state ?? 'new') +
@@ -212,28 +227,43 @@ function renderContacts(contacts, selected) {
   main.querySelectorAll('[data-export]').forEach(button=>button.onclick=()=>download(contacts,button.dataset.export,'radar-private-contacts'));
 }
 async function renderSources(revision) {
-  main.innerHTML = renderHeader('sources') + '<section class="panel"><h2>' + e(pick(['Schwerpunktregion','Cobertura prioritaria'])) +
+  main.innerHTML = renderHeader('sources') + '<section class="panel"><h2>' + e(t('priority')) +
     '</h2><p>' + e(catalog.coverage.join(' · ')) + '</p></section><div class="toolbar"><a class="button" href="https://github.com/primitivo-carranza/mineralogie-radar/blob/main/site/data/catalog.json">' + e(t('editSource')) + '</a></div><div class="card-grid">' +
     catalog.sources.map(s=>'<article class="card"><span class="tag">'+e(t(s.category))+' · '+e(t(s.enabled?'active':'inactive'))+'</span><h3>'+link(s.url,s.name)+'</h3></article>').join('')+'</div>';
   if (!api?.active()) return;
   const queue = await api.review();
   if (revision !== pageRevision) return;
-  main.insertAdjacentHTML('beforeend','<section class="panel"><h2>'+e(pick(['Neue Profile zur Prüfung','Perfiles nuevos para revisión']))+'</h2>'+
+  main.insertAdjacentHTML('beforeend','<section class="panel"><h2>'+e(t('review'))+'</h2>'+
     (queue.length ? '<ul>'+queue.map(item=>'<li>'+link(item.url,item.title)+' · '+e(item.detected_at.slice(0,10))+'</li>').join('')+'</ul>' : empty())+'</section>');
+}
+function weeklySummary(week) {
+  if (lang==='es') return '<p>'+e(week.summary)+'</p>';
+  const accessible=week.health.filter(row=>row.status>=200&&row.status<300).length;
+  const title=pick(['Erreichbare öffentliche Quellen','Fuentes públicas accesibles','Accessible public sources']);
+  const kinds={candidate:'people',trip:'trips',event:'events',fair:'fairs',site:'map',publication:'publications'};
+  const counts=Object.entries(kinds).map(([key,label])=>t(label)+' '+(week.counts?.[key]??0)).join(' · ');
+  return '<p>'+e(title)+' '+accessible+'/'+week.health.length+'</p><p>'+e(counts)+'</p><details><summary>'+e(t('originalReport'))+
+    '</summary><p lang="es">'+e(week.summary)+'</p></details>';
 }
 async function renderHistory(revision) {
   main.innerHTML = renderHeader('history') + '<section class="panel">' + catalog.history.map(item=>'<p><time>'+e(item.date)+'</time> · '+e(local(item.description))+'</p>').join('') + '</section>';
   if (weekly) main.insertAdjacentHTML('beforeend','<section class="panel"><h2>'+e(t('weekly'))+'</h2>' +
-    (weekly.history ?? [weekly]).map(week=>'<details lang="es"><summary>'+e(week.date)+'</summary><p>'+e(week.summary)+'</p>'+
-      '<ul>'+week.health.map(row=>'<li>'+link(row.url,new URL(row.url).hostname + new URL(row.url).pathname)+' · '+e(row.status || 'Sin respuesta')+'</li>').join('')+'</ul></details>').join('')+'</section>');
+    (weekly.history ?? [weekly]).map(week=>'<details><summary>'+e(week.date)+'</summary>'+weeklySummary(week)+
+      '<ul>'+week.health.map(row=>'<li>'+link(row.url,new URL(row.url).hostname + new URL(row.url).pathname)+' · '+e(row.status || t('noResponse'))+'</li>').join('')+'</ul></details>').join('')+'</section>');
   if (api?.active()) {
     const items = await api.history();
     if (revision !== pageRevision) return;
-    main.insertAdjacentHTML('beforeend','<section class="panel"><h2>'+e(t('contacts'))+'</h2>'+items.map(item=>'<p>'+e(item.occurred_at.slice(0,19))+' · '+e(item.person_id)+' · '+e(pick(({INSERT:['Erstellt','Creado'],UPDATE:['Aktualisiert','Actualizado'],DELETE:['Gelöscht','Eliminado']})[item.action]))+'</p>').join('')+'</section>');
+    const actions = {INSERT:'inserted',UPDATE:'updated',DELETE:'deleted'};
+    main.insertAdjacentHTML('beforeend','<section class="panel"><h2>'+e(t('contacts'))+'</h2>'+items.map(item=>'<p>'+e(item.occurred_at.slice(0,19))+' · '+e(item.person_id)+' · '+e(t(actions[item.action]))+'</p>').join('')+'</section>');
   }
 }
 function privacy() {
-  const paragraphs = lang === 'es' ? [
+  const paragraphs = lang === 'en' ? [
+    'The catalog provides public information with links to the original sources. Your browser saves your language preference.',
+    'When you activate the map, your browser requests resources from jsDelivr and map tiles from OpenStreetMap. The private area uses Supabase Auth and keeps your session only while the page is open.',
+    'Only the owner can access their follow-up records and exports. Candidate profiles are shared only with authorized accounts.',
+    'Illustration: Amaltheus margaritatus, Ernst Haeckel, Kunstformen der Natur (plate 44). Public domain.'
+  ] : lang === 'es' ? [
     'El catálogo ofrece información pública con enlaces a las fuentes originales. La preferencia de idioma se guarda en tu navegador.',
     'Al activar el mapa, el navegador solicita recursos a jsDelivr y teselas a OpenStreetMap. El área privada usa Supabase Auth y conserva la sesión solo mientras la página siga abierta.',
     'Los registros de seguimiento y sus exportaciones están reservados a su titular. Las fichas de candidatos se comparten solo entre cuentas autorizadas.',
@@ -280,11 +310,11 @@ $('#nav-toggle').onclick = event => {
   event.currentTarget.setAttribute('aria-expanded',String(open));
 };
 $('#skip').onclick = event => { event.preventDefault(); main.focus(); };
-document.querySelectorAll('[data-lang]').forEach(button=>button.onclick = () => {
-  lang = button.dataset.lang;
+languageSelector.onchange = () => {
+  lang = languageSelector.value;
   localStorage.setItem('radar-language',lang);
   routePage();
-});
+};
 main.addEventListener('click',event=>{
   const button = event.target.closest('[data-record]');
   if (button) openRecord(button.dataset.record,button.dataset.kind);

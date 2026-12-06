@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de">
+<html lang="es">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,20 +10,27 @@
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
-  <a class="skip" href="#content" id="skip">Zum Inhalt</a>
+  <a class="skip" href="#content" id="skip">Saltar al contenido</a>
   <header class="top">
-    <a class="brand" href="#home"><span class="mark" aria-hidden="true">◇</span><span>Mineralien &amp; Fossilien<strong>HAMBURG</strong></span></a>
+    <a class="brand" href="#home"><span class="mark" aria-hidden="true">◇</span><span><span id="brand-name">Minerales y fósiles</span><strong>HAMBURG</strong></span></a>
     <div class="top-actions">
-      <button id="logout" hidden>Abmelden</button>
-      <button id="nav-toggle" aria-controls="navigation" aria-expanded="false">Menü</button>
-      <div class="languages" aria-label="Sprache / Idioma"><button data-lang="de" lang="de">DE</button><button data-lang="es" lang="es">ES</button></div>
+      <button id="logout" hidden>Cerrar sesión</button>
+      <button id="nav-toggle" aria-controls="navigation" aria-expanded="false">Menú</button>
+      <div class="languages">
+        <label id="language-label" for="language">Idioma</label>
+        <select id="language">
+          <option value="es" lang="es">Español</option>
+          <option value="en" lang="en">English</option>
+          <option value="de" lang="de">Deutsch</option>
+        </select>
+      </div>
     </div>
   </header>
   <div class="shell">
-    <aside id="navigation"><nav id="nav" aria-label="Navigation"></nav></aside>
+    <aside id="navigation"><nav id="nav" aria-label="Navegación"></nav></aside>
     <main id="content" tabindex="-1" aria-live="polite"></main>
   </div>
-  <footer><span>RAD-MF-HH-001</span><a id="privacy-link" href="#privacy">Datenschutz</a><a href="https://github.com/primitivo-carranza/mineralogie-radar">GitHub</a></footer>
+  <footer><span>RAD-MF-HH-001</span><a id="privacy-link" href="#privacy">Privacidad</a><a href="https://github.com/primitivo-carranza/mineralogie-radar">GitHub</a></footer>
   <dialog id="details" aria-labelledby="detail-title"><div id="detail-content"></div></dialog>
   <script type="module" src="./app.mjs"></script>
 </body>
