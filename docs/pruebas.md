@@ -8,7 +8,7 @@ La primera ejecución de vigilancia obtuvo respuesta satisfactoria de 38 de 40 U
 
 ## Duplicidades y exportación
 
-`node --test tests/radar.test.mjs` comprueba IDs, relaciones, URLs, campos obligatorios, ausencia de campos privados en el catálogo, combinación de filtros, horario de Berlín, ponderación con evidencia parcial, seguridad de valores CSV y formato ZIP de Excel. Se probaron las descargas CSV, XLSX y JSON desde el navegador.
+`node --test tests/radar.test.mjs` pasó siete pruebas que comprueban IDs, relaciones, URLs, campos obligatorios, ausencia de campos privados en el catálogo, combinación de filtros, horario de Berlín, ponderación con evidencia parcial, seguridad de valores CSV y formato ZIP de Excel. Se probaron las descargas CSV, XLSX y JSON desde el navegador, y se abrió un XLSX de prueba con openpyxl para comprobar sus celdas y el tratamiento de fórmulas como texto.
 
 ## Seguridad, privacidad y persistencia
 

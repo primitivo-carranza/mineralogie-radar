@@ -10,7 +10,14 @@
 
 ## GitHub Pages
 
-Repositorio previsto `primitivo-carranza/mineralogie-radar`, rama `main`. Elige **Settings → Pages → Build and deployment → Source → GitHub Actions**. Ejecuta **Publicar GitHub Pages** desde Actions y comprueba la URL del entorno `github-pages`. Si el repositorio ya tiene contenido, incorpora los archivos mediante una rama y conserva su historial. [Configuración oficial de Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
+Repositorio previsto `primitivo-carranza/mineralogie-radar`, rama `main`. Entra con la cuenta `primitivo-carranza` y crea el repositorio público vacío, sin README inicial. Desde este espacio de trabajo, con credenciales Git de esa cuenta, puedes subir el código local:
+
+```powershell
+git remote add origin https://github.com/primitivo-carranza/mineralogie-radar.git
+git push -u origin main
+```
+
+Elige **Settings → Pages → Build and deployment → Source → GitHub Actions**. Ejecuta **Publicar GitHub Pages** desde Actions y comprueba la URL del entorno `github-pages`. Si el repositorio ya tiene contenido, incorpora los archivos mediante una rama y conserva su historial. [Configuración oficial de Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
 
 El despliegue funciona con el catálogo público desde el primer arranque. Para activar las fichas y seguimientos, crea en **Settings → Secrets and variables → Actions → Variables**:
 
