@@ -1,0 +1,31 @@
+# Informe de pruebas · 6 de diciembre de 2026
+
+## Fuentes, exactitud y vigencia
+
+La carga privada contiene las 30 identidades solicitadas. 28 cuentan con una fuente que identifica el perfil o alias profesional. Dos referencias son históricas y quedan fuera del formulario de seguimiento. Los alias de HamburgFossilsHub conservan el nombre publicado por el propio grupo. Los campos sin evidencia y las fotos sin autorización de reutilización permanecen sin rellenar. La verificación consiste en cotejar las fuentes, sin comprobar buzones mediante envíos ni llamar a teléfonos.
+
+La primera ejecución de vigilancia obtuvo respuesta satisfactoria de 38 de 40 URLs públicas y pudo acceder a al menos una fuente de 29 de las 30 fichas. Mindat y Steinkern devolvieron HTTP 403 a la consulta automatizada. Revisar esas dos fuentes en navegador y la referencia histórica del catálogo de la universidad si continúa fallando. El resultado mide accesibilidad HTTP y no confirma por sí solo el contenido de cada ficha.
+
+## Duplicidades y exportación
+
+`node --test tests/radar.test.mjs` comprueba IDs, relaciones, URLs, campos obligatorios, ausencia de campos privados en el catálogo, combinación de filtros, horario de Berlín, ponderación con evidencia parcial, seguridad de valores CSV y formato ZIP de Excel. Se probaron las descargas CSV, XLSX y JSON desde el navegador.
+
+## Seguridad, privacidad y persistencia
+
+`node scripts/test-rls.mjs` ejecuta la migración y ambos seeds en PGlite, con el esquema Auth de prueba. Verifica los 30 registros, importaciones repetidas, RLS anónima, cuenta no habilitada, escritura propia, bloqueo de lectura y escritura cruzadas y su histórico. El flujo web se probó con respuestas Supabase simuladas. El entorno Supabase alojado requiere una verificación posterior con dos cuentas reales.
+
+Para reproducir el ensayo SQL, descarga PGlite y añade su módulo a `RADAR_PGLITE_MODULE` como URL de archivo. El script usa `reports/deps/pglite/dist/index.js` si la variable falta. Genera los seeds con `node scripts/seed.mjs --private`.
+
+## Visualización móvil y filtros
+
+Edge/Chromium ejecutó `scripts/test-browser.mjs` en 1440 × 1000 y 390 × 844. Se verificaron los menús, los dos idiomas, la búsqueda, los diálogos, las exportaciones y el guardado del registro simulado. Las capturas locales de escritorio, móvil y mapa se generan en `reports/`.
+
+Deja en ejecución `node scripts/serve.mjs`. Para reproducir la prueba, usa la URL de `playwright/index.mjs` en `RADAR_PLAYWRIGHT_MODULE` y la ruta del ejecutable Chromium o Edge en `RADAR_EDGE`.
+
+## Mapa
+
+Leaflet cargó el mapa real de OpenStreetMap con atribución. Se probaron la activación del mapa, el filtro de museos, los marcadores y la apertura de la ficha con coordenadas de la entrada pública de Liether Kalkgrube.
+
+## Despliegue de GitHub Pages
+
+Se comprobó la generación de la carpeta de publicación. La verificación en GitHub debe incluir el workflow, la carga desde la ruta de proyecto y el acceso a la página y sus recursos públicos por HTTPS.

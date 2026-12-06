@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="color-scheme" content="light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' https://cdn.jsdelivr.net; img-src 'self' data: https://cdn.jsdelivr.net https://tile.openstreetmap.org; connect-src 'self' https://*.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Hamburger Mineralien- und Fossilienfreunde</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip" href="#content" id="skip">Zum Inhalt</a>
+  <header class="top">
+    <a class="brand" href="#home"><span class="mark" aria-hidden="true">◇</span><span>Mineralien &amp; Fossilien<strong>HAMBURG</strong></span></a>
+    <div class="top-actions">
+      <button id="logout" hidden>Abmelden</button>
+      <button id="nav-toggle" aria-controls="navigation" aria-expanded="false">Menü</button>
+      <div class="languages" aria-label="Sprache / Idioma"><button data-lang="de" lang="de">DE</button><button data-lang="es" lang="es">ES</button></div>
+    </div>
+  </header>
+  <div class="shell">
+    <aside id="navigation"><nav id="nav" aria-label="Navigation"></nav></aside>
+    <main id="content" tabindex="-1" aria-live="polite"></main>
+  </div>
+  <footer><span>RAD-MF-HH-001</span><a id="privacy-link" href="#privacy">Datenschutz</a><a href="https://github.com/primitivo-carranza/mineralogie-radar">GitHub</a></footer>
+  <dialog id="details" aria-labelledby="detail-title"><div id="detail-content"></div></dialog>
+  <script type="module" src="./app.mjs"></script>
+</body>
+</html>

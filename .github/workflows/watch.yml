@@ -1,0 +1,55 @@
+name: Vigilancia semanal
+on:
+  schedule:
+    - cron: '0 8 * * 1'
+      timezone: Europe/Berlin
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: radar-weekly
+  cancel-in-progress: false
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      ref: ${{ steps.save.outputs.ref }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - run: node scripts/watch.mjs --publish | tee radar-summary.txt
+        shell: bash
+        env:
+          RADAR_SUPABASE_URL: ${{ secrets.RADAR_WATCH_URL }}
+          RADAR_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.RADAR_WATCH_PUBLISHABLE_KEY }}
+          RADAR_WATCH_EMAIL: ${{ secrets.RADAR_WATCH_EMAIL }}
+          RADAR_WATCH_PASSWORD: ${{ secrets.RADAR_WATCH_PASSWORD }}
+      - run: cat radar-summary.txt >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v6
+        with:
+          name: revision-publica
+          path: site/data/review-public.json
+      - id: save
+        run: |
+          git add site/data/weekly.json site/data/watch-state.json
+          if ! git diff --cached --quiet; then
+            git -c user.email=41898282+github-actions[bot]@users.noreply.github.com -c user.name='github-actions[bot]' commit -m 'Actualizar informe semanal'
+            git pull --rebase origin main
+            git push origin HEAD:main
+            echo "ref=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          fi
+  publish:
+    needs: watch
+    if: needs.watch.outputs.ref != ''
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/pages.yml
+    with:
+      ref: ${{ needs.watch.outputs.ref }}

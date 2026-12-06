@@ -1,0 +1,430 @@
+{
+  "date": "2026-12-06",
+  "summary": "Fuentes públicas accesibles: 38/40. Enlaces nuevos para revisión: 21 perfiles, 8 excursiones, 14 eventos, 15 ferias, 5 lugares y 77 publicaciones. 29/30 fichas con al menos una fuente accesible (base local). Accesibilidad y coincidencias automáticas pendientes de revisión editorial.",
+  "counts": {
+    "candidate": 21,
+    "trip": 8,
+    "event": 14,
+    "fair": 15,
+    "site": 5,
+    "publication": 77
+  },
+  "health": [
+    {
+      "url": "https://api.crossref.org/works",
+      "status": 200,
+      "changed": false
+    },
+    {
+      "url": "https://archiv.transparenz.hamburg.de/hmbtgarchive/HMDK/trefferanzeige_236904_snap_40.HTML",
+      "status": 200,
+      "changed": false
+    },
+    {
+      "url": "https://doi.org/10.1180/mgm.2025.10157",
+      "status": 200,
+      "changed": false
+    },
+    {
+      "url": "https://ediss.sub.uni-hamburg.de/handle/ediss/10334",
+      "status": 200,
+      "changed": false
+    },
+    {
+      "url": "https://geologisch-erleben.de/",
+      "status": 200,
+      "changed": false
+    },
+    {
+      "url": "https://geologisch-erleben.de/anmeldef.htm",
+      "status": 200,
+      "changed": false
+    },
+    {
+      "url": "https://gratis-4475447.webadorsite.com/",
+      "status": 200,
+      "changed": false
+    },
+    {
+      "url": "https://hamburg.leibniz-lib.de/de/besuch/geologie-palaeontologie.html",
+      "status": 200,
+      "changed": false
+    },
+    {
+      "url": "https://hamburg.leibniz-lib.de/de/besuch/mineralogie.html",
+      "status": 200,
+      "changed": false
+    },
+    {
+      "url": "https://hamburg.leibniz-lib.de/de/ueber-das-museum/team.html",
+      "status": 200,
+      "changed": false
+    },
+    {
+      "url": "https://hamburg.leibniz-lib.de/de/veranstaltungen.html",
+      "status": 200,
+      "changed": false
+    },
+    {
+      "url": "https://leibniz-lib.de/",
+      "status": 200,
+      "changed": false
+    },
+    {
+      "url": "https://noctalis.de/",
+      "status": 200,
+      "changed": false
+    },
+    {
+      "url": "https://nwv-hamburg.de/",
+      "status": 200,
+      "changed": false
+    },
+    {
+      "url": "https://nwv-hamburg.de/arbeitsgruppen/geologische-gruppe/",
+      "status": 200,
+      "changed": false
+    },
+    {
+      "url": "https://nwv-hamburg.de/veranstaltungen/",
+      "status": 200,
+      "changed": false
+    },
+    {
+      "url": "https://nwv-hamburg.de/wp-content/uploads/2024/05/Verhandlungen-48_Grube.pdf",
+      "status": 200,
+      "changed": false
+    },
+    {
+      "url": "https://vfmg.de/",
+      "status": 200,
+      "changed": false
+    },
+    {
+      "url": "https://www.ap-h.de/",
+      "status": 200,
+      "changed": false
+    },
+    {
+      "url": "https://www.csmc.uni-hamburg.de/about/people/schlueter.html",
+      "status": 200,
+      "changed": false
+    },
+    {
+      "url": "https://www.dggv.de/geologie-erleben/",
+      "status": 200,
+      "changed": false
+    },
+    {
+      "url": "https://www.dggv.de/geotope/geologie-der-kalkgrube-lieth/",
+      "status": 200,
+      "changed": false
+    },
+    {
+      "url": "https://www.dggv.de/geotope/kalkberg-bad-segeberg-hoehlenfuehrung-3/",
+      "status": 200,
+      "changed": false
+    },
+    {
+      "url": "https://www.dggv.de/geotope/steine-fossilien-und-meer-2/",
+      "status": 200,
+      "changed": false
+    },
+    {
+      "url": "https://www.dggv.de/geotope/urzeithof-stolpe-reise-durch-die-erdgeschichte/",
+      "status": 200,
+      "changed": false
+    },
+    {
+      "url": "https://www.dmg-home.org/",
+      "status": 200,
+      "changed": false
+    },
+    {
+      "url": "https://www.geo.uni-hamburg.de/",
+      "status": 200,
+      "changed": false
+    },
+    {
+      "url": "https://www.geo.uni-hamburg.de/geologie/personen/arbeitsgruppe-mikropalaeontologie.html",
+      "status": 200,
+      "changed": false
+    },
+    {
+      "url": "https://www.geo.uni-hamburg.de/mineralogie/mitarbeiter.html",
+      "status": 200,
+      "changed": false
+    },
+    {
+      "url": "https://www.geschiebekunde.de/",
+      "status": 200,
+      "changed": false
+    },
+    {
+      "url": "https://www.holcim.de/werksfuehrung-laegerdorf",
+      "status": 200,
+      "changed": false
+    },
+    {
+      "url": "https://www.lietherkalkgrube.de/",
+      "status": 200,
+      "changed": false
+    },
+    {
+      "url": "https://www.mindat.org/",
+      "status": 403,
+      "changed": false
+    },
+    {
+      "url": "https://www.minerale-messe.de/besucherinfo.html",
+      "status": 200,
+      "changed": false
+    },
+    {
+      "url": "https://www.mineralienatlas.de/",
+      "status": 200,
+      "changed": false
+    },
+    {
+      "url": "https://www.openstreetmap.org/node/292024182",
+      "status": 200,
+      "changed": false
+    },
+    {
+      "url": "https://www.palges.de/",
+      "status": 200,
+      "changed": false
+    },
+    {
+      "url": "https://www.steinkern.de/",
+      "status": 403,
+      "changed": false
+    },
+    {
+      "url": "https://www.uni-kiel.de/",
+      "status": 200,
+      "changed": false
+    },
+    {
+      "url": "https://www.urzeithof.de/",
+      "status": 200,
+      "changed": false
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-06",
+      "summary": "Fuentes públicas accesibles: 38/40. Enlaces nuevos para revisión: 21 perfiles, 8 excursiones, 14 eventos, 15 ferias, 5 lugares y 77 publicaciones. 29/30 fichas con al menos una fuente accesible (base local). Accesibilidad y coincidencias automáticas pendientes de revisión editorial.",
+      "counts": {
+        "candidate": 21,
+        "trip": 8,
+        "event": 14,
+        "fair": 15,
+        "site": 5,
+        "publication": 77
+      },
+      "health": [
+        {
+          "url": "https://api.crossref.org/works",
+          "status": 200,
+          "changed": false
+        },
+        {
+          "url": "https://archiv.transparenz.hamburg.de/hmbtgarchive/HMDK/trefferanzeige_236904_snap_40.HTML",
+          "status": 200,
+          "changed": false
+        },
+        {
+          "url": "https://doi.org/10.1180/mgm.2025.10157",
+          "status": 200,
+          "changed": false
+        },
+        {
+          "url": "https://ediss.sub.uni-hamburg.de/handle/ediss/10334",
+          "status": 200,
+          "changed": false
+        },
+        {
+          "url": "https://geologisch-erleben.de/",
+          "status": 200,
+          "changed": false
+        },
+        {
+          "url": "https://geologisch-erleben.de/anmeldef.htm",
+          "status": 200,
+          "changed": false
+        },
+        {
+          "url": "https://gratis-4475447.webadorsite.com/",
+          "status": 200,
+          "changed": false
+        },
+        {
+          "url": "https://hamburg.leibniz-lib.de/de/besuch/geologie-palaeontologie.html",
+          "status": 200,
+          "changed": false
+        },
+        {
+          "url": "https://hamburg.leibniz-lib.de/de/besuch/mineralogie.html",
+          "status": 200,
+          "changed": false
+        },
+        {
+          "url": "https://hamburg.leibniz-lib.de/de/ueber-das-museum/team.html",
+          "status": 200,
+          "changed": false
+        },
+        {
+          "url": "https://hamburg.leibniz-lib.de/de/veranstaltungen.html",
+          "status": 200,
+          "changed": false
+        },
+        {
+          "url": "https://leibniz-lib.de/",
+          "status": 200,
+          "changed": false
+        },
+        {
+          "url": "https://noctalis.de/",
+          "status": 200,
+          "changed": false
+        },
+        {
+          "url": "https://nwv-hamburg.de/",
+          "status": 200,
+          "changed": false
+        },
+        {
+          "url": "https://nwv-hamburg.de/arbeitsgruppen/geologische-gruppe/",
+          "status": 200,
+          "changed": false
+        },
+        {
+          "url": "https://nwv-hamburg.de/veranstaltungen/",
+          "status": 200,
+          "changed": false
+        },
+        {
+          "url": "https://nwv-hamburg.de/wp-content/uploads/2024/05/Verhandlungen-48_Grube.pdf",
+          "status": 200,
+          "changed": false
+        },
+        {
+          "url": "https://vfmg.de/",
+          "status": 200,
+          "changed": false
+        },
+        {
+          "url": "https://www.ap-h.de/",
+          "status": 200,
+          "changed": false
+        },
+        {
+          "url": "https://www.csmc.uni-hamburg.de/about/people/schlueter.html",
+          "status": 200,
+          "changed": false
+        },
+        {
+          "url": "https://www.dggv.de/geologie-erleben/",
+          "status": 200,
+          "changed": false
+        },
+        {
+          "url": "https://www.dggv.de/geotope/geologie-der-kalkgrube-lieth/",
+          "status": 200,
+          "changed": false
+        },
+        {
+          "url": "https://www.dggv.de/geotope/kalkberg-bad-segeberg-hoehlenfuehrung-3/",
+          "status": 200,
+          "changed": false
+        },
+        {
+          "url": "https://www.dggv.de/geotope/steine-fossilien-und-meer-2/",
+          "status": 200,
+          "changed": false
+        },
+        {
+          "url": "https://www.dggv.de/geotope/urzeithof-stolpe-reise-durch-die-erdgeschichte/",
+          "status": 200,
+          "changed": false
+        },
+        {
+          "url": "https://www.dmg-home.org/",
+          "status": 200,
+          "changed": false
+        },
+        {
+          "url": "https://www.geo.uni-hamburg.de/",
+          "status": 200,
+          "changed": false
+        },
+        {
+          "url": "https://www.geo.uni-hamburg.de/geologie/personen/arbeitsgruppe-mikropalaeontologie.html",
+          "status": 200,
+          "changed": false
+        },
+        {
+          "url": "https://www.geo.uni-hamburg.de/mineralogie/mitarbeiter.html",
+          "status": 200,
+          "changed": false
+        },
+        {
+          "url": "https://www.geschiebekunde.de/",
+          "status": 200,
+          "changed": false
+        },
+        {
+          "url": "https://www.holcim.de/werksfuehrung-laegerdorf",
+          "status": 200,
+          "changed": false
+        },
+        {
+          "url": "https://www.lietherkalkgrube.de/",
+          "status": 200,
+          "changed": false
+        },
+        {
+          "url": "https://www.mindat.org/",
+          "status": 403,
+          "changed": false
+        },
+        {
+          "url": "https://www.minerale-messe.de/besucherinfo.html",
+          "status": 200,
+          "changed": false
+        },
+        {
+          "url": "https://www.mineralienatlas.de/",
+          "status": 200,
+          "changed": false
+        },
+        {
+          "url": "https://www.openstreetmap.org/node/292024182",
+          "status": 200,
+          "changed": false
+        },
+        {
+          "url": "https://www.palges.de/",
+          "status": 200,
+          "changed": false
+        },
+        {
+          "url": "https://www.steinkern.de/",
+          "status": 403,
+          "changed": false
+        },
+        {
+          "url": "https://www.uni-kiel.de/",
+          "status": 200,
+          "changed": false
+        },
+        {
+          "url": "https://www.urzeithof.de/",
+          "status": 200,
+          "changed": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,737 @@
+{
+  "records": [
+    {
+      "id": "uhh",
+      "kind": "institutions",
+      "title": "Universität Hamburg",
+      "city": "Hamburg",
+      "description": {
+        "es": "Área de Ciencias del Sistema Tierra.",
+        "de": "Fachbereich Erdsystemwissenschaften."
+      },
+      "sources": [
+        "https://www.geo.uni-hamburg.de/"
+      ],
+      "verified": "2026-12-06"
+    },
+    {
+      "id": "uhh-min",
+      "kind": "institutions",
+      "title": "Universität Hamburg · Mineralogie",
+      "city": "Hamburg",
+      "description": {
+        "es": "Directorio y grupos de investigación en mineralogía.",
+        "de": "Personen und Forschungsgruppen der Mineralogie."
+      },
+      "sources": [
+        "https://www.geo.uni-hamburg.de/mineralogie/mitarbeiter.html"
+      ],
+      "verified": "2026-12-06"
+    },
+    {
+      "id": "uhh-micro",
+      "kind": "institutions",
+      "title": "Universität Hamburg · Mikropaläontologie",
+      "city": "Hamburg",
+      "description": {
+        "es": "Grupo de micropaleontología y paleoambientes.",
+        "de": "Arbeitsgruppe für Mikropaläontologie und Paläoumwelten."
+      },
+      "sources": [
+        "https://www.geo.uni-hamburg.de/geologie/personen/arbeitsgruppe-mikropalaeontologie.html"
+      ],
+      "verified": "2026-12-06"
+    },
+    {
+      "id": "uni-kiel",
+      "kind": "institutions",
+      "title": "Christian-Albrechts-Universität zu Kiel",
+      "city": "Kiel",
+      "description": {
+        "es": "Universidad de referencia regional.",
+        "de": "Universität in der Region."
+      },
+      "sources": [
+        "https://www.uni-kiel.de/"
+      ],
+      "verified": "2026-12-06"
+    },
+    {
+      "id": "nwv",
+      "kind": "associations",
+      "title": "NWV · Geologische Gruppe",
+      "city": "Hamburg",
+      "description": {
+        "es": "Excursiones, recolección y sesiones de identificación de muestras.",
+        "de": "Exkursionen, Sammeln und gemeinsame Fundbestimmung."
+      },
+      "sources": [
+        "https://nwv-hamburg.de/arbeitsgruppen/geologische-gruppe/"
+      ],
+      "verified": "2026-12-06"
+    },
+    {
+      "id": "vfmg",
+      "kind": "associations",
+      "title": "VFMG",
+      "city": "",
+      "description": {
+        "es": "Asociación de amigos de la mineralogía y la geología.",
+        "de": "Vereinigung der Freunde der Mineralogie und Geologie."
+      },
+      "sources": [
+        "https://vfmg.de/"
+      ],
+      "verified": "2026-12-06"
+    },
+    {
+      "id": "gfg",
+      "kind": "associations",
+      "title": "Gesellschaft für Geschiebekunde",
+      "city": "",
+      "description": {
+        "es": "Sociedad para el estudio de bloques erráticos y sus fósiles.",
+        "de": "Gesellschaft zur Erforschung von Geschieben und ihren Fossilien."
+      },
+      "sources": [
+        "https://www.geschiebekunde.de/"
+      ],
+      "verified": "2026-12-06"
+    },
+    {
+      "id": "aph",
+      "kind": "associations",
+      "title": "Arbeitskreis Paläontologie Hannover",
+      "city": "Hannover",
+      "description": {
+        "es": "Grupo regional de paleontología.",
+        "de": "Regionaler Arbeitskreis für Paläontologie."
+      },
+      "sources": [
+        "https://www.ap-h.de/"
+      ],
+      "verified": "2026-12-06"
+    },
+    {
+      "id": "lib-min",
+      "kind": "museums",
+      "title": "Museum der Natur · Mineralogie",
+      "city": "Hamburg",
+      "description": {
+        "es": "Colección de minerales, meteoritos y gemas. Grindelallee 48.",
+        "de": "Sammlung von Mineralien, Meteoriten und Edelsteinen. Grindelallee 48."
+      },
+      "sources": [
+        "https://hamburg.leibniz-lib.de/de/besuch/mineralogie.html",
+        "https://www.openstreetmap.org/node/292024182"
+      ],
+      "verified": "2026-12-06",
+      "lat": 53.5667205,
+      "lon": 9.9822742,
+      "layers": [
+        "museums"
+      ],
+      "access": {
+        "es": "Entrada del edificio Grindelallee 48; consulta el horario del museo.",
+        "de": "Gebäudeeingang Grindelallee 48; Öffnungszeiten des Museums beachten."
+      },
+      "restriction": {
+        "es": "Exposición. Las muestras pertenecen a la colección.",
+        "de": "Ausstellung. Die Stücke sind Teil der Sammlung."
+      },
+      "specimens": {
+        "es": "Minerales, meteoritos y gemas.",
+        "de": "Mineralien, Meteoriten und Edelsteine."
+      }
+    },
+    {
+      "id": "lib-geo",
+      "kind": "museums",
+      "title": "Museum der Natur · Geologie-Paläontologie",
+      "city": "Hamburg",
+      "description": {
+        "es": "Exposición de geología y paleontología. Consulta la información de visita vigente.",
+        "de": "Geologisch-paläontologische Ausstellung. Aktuelle Besuchsinformationen beachten."
+      },
+      "sources": [
+        "https://hamburg.leibniz-lib.de/de/besuch/geologie-palaeontologie.html"
+      ],
+      "verified": "2026-12-06"
+    },
+    {
+      "id": "lieth",
+      "kind": "quarries",
+      "title": "Liether Kalkgrube",
+      "city": "Klein Nordende",
+      "description": {
+        "es": "Antigua cantera y geotopo nacional con afloramientos pérmicos.",
+        "de": "Ehemaliger Steinbruch und Nationaler Geotop mit Perm-Aufschlüssen."
+      },
+      "sources": [
+        "https://www.dggv.de/geotope/geologie-der-kalkgrube-lieth/",
+        "https://www.lietherkalkgrube.de/"
+      ],
+      "verified": "2026-12-06",
+      "lat": 53.721772,
+      "lon": 9.676985,
+      "layers": [
+        "quarries",
+        "mineralSites"
+      ],
+      "access": {
+        "es": "Visita por los itinerarios señalizados. El marcador indica la entrada pública publicada por DGGV.",
+        "de": "Besuch auf markierten Wegen. Die Markierung zeigt den von der DGGV angegebenen öffentlichen Eingang."
+      },
+      "restriction": {
+        "es": "Reserva natural. No recolectar sin autorización expresa de la autoridad competente.",
+        "de": "Naturschutzgebiet. Sammeln nur mit ausdrücklicher Genehmigung der zuständigen Stelle."
+      },
+      "specimens": {
+        "es": "Estratos del Pérmico y bloques erráticos del jardín de la entrada.",
+        "de": "Perm-Schichten und Findlinge im Findlingsgarten."
+      }
+    },
+    {
+      "id": "lagerdorf",
+      "kind": "quarries",
+      "title": "Kreidegrube Lägerdorf",
+      "city": "Lägerdorf",
+      "description": {
+        "es": "Cantera activa de creta. El acceso es mediante visitas del operador.",
+        "de": "Aktiver Kreideabbau. Zugang im Rahmen von Werksführungen."
+      },
+      "sources": [
+        "https://www.holcim.de/werksfuehrung-laegerdorf"
+      ],
+      "verified": "2026-12-06"
+    },
+    {
+      "id": "sn-2026",
+      "kind": "fairs",
+      "title": "minerale Hamburg-Schnelsen",
+      "city": "Hamburg",
+      "description": {
+        "es": "Feria de minerales, fósiles y gemas. Edición 2026.",
+        "de": "Messe für Mineralien, Fossilien und Edelsteine. Ausgabe 2026."
+      },
+      "sources": [
+        "https://www.minerale-messe.de/besucherinfo.html"
+      ],
+      "verified": "2026-12-06",
+      "start": "2026-12-04",
+      "end": "2026-12-06"
+    },
+    {
+      "id": "nwv-xmas",
+      "kind": "events",
+      "title": "Weihnachtsfeier der Geo-Gruppe",
+      "city": "Hamburg",
+      "description": {
+        "es": "Cita anunciada a las 18:00. Confirma la sede con la organización.",
+        "de": "Angekündigter Termin um 18 Uhr. Veranstaltungsort beim Verein prüfen."
+      },
+      "sources": [
+        "https://nwv-hamburg.de/arbeitsgruppen/geologische-gruppe/"
+      ],
+      "verified": "2026-12-06",
+      "start": "2026-12-16",
+      "end": "2026-12-16"
+    },
+    {
+      "id": "nwv-palaeo",
+      "kind": "events",
+      "title": "Einführung in die Allgemeine Paläontologie",
+      "city": "Hamburg",
+      "description": {
+        "es": "Actividad del NWV anunciada a las 18:00.",
+        "de": "NWV-Veranstaltung, angekündigt um 18 Uhr."
+      },
+      "sources": [
+        "https://nwv-hamburg.de/arbeitsgruppen/geologische-gruppe/"
+      ],
+      "verified": "2026-12-06",
+      "start": "2027-02-09",
+      "end": "2027-02-09"
+    },
+    {
+      "id": "lagerdorf-2027",
+      "kind": "trips",
+      "title": "Kreidegrube Heidestraße",
+      "city": "Lägerdorf",
+      "description": {
+        "es": "Excursión T4. Inscripción con el organizador.",
+        "de": "Tagesexkursion T4. Anmeldung beim Veranstalter."
+      },
+      "sources": [
+        "https://geologisch-erleben.de/anmeldef.htm"
+      ],
+      "verified": "2026-12-06",
+      "start": "2027-04-17",
+      "end": "2027-04-17"
+    },
+    {
+      "id": "bremen-2027",
+      "kind": "trips",
+      "title": "Miozänfossilien südwestlich von Bremen",
+      "city": "Bremen",
+      "description": {
+        "es": "Excursión T5. Lugar exacto mediante el organizador.",
+        "de": "Tagesexkursion T5. Treffpunkt beim Veranstalter erfragen."
+      },
+      "sources": [
+        "https://geologisch-erleben.de/anmeldef.htm"
+      ],
+      "verified": "2026-12-06",
+      "start": "2027-04-18",
+      "end": "2027-04-18"
+    },
+    {
+      "id": "hh-2027",
+      "kind": "trips",
+      "title": "Hamburg geologisch erleben",
+      "city": "Hamburg",
+      "description": {
+        "es": "Excursión T10. Inscripción con el organizador.",
+        "de": "Tagesexkursion T10. Anmeldung beim Veranstalter."
+      },
+      "sources": [
+        "https://geologisch-erleben.de/anmeldef.htm"
+      ],
+      "verified": "2026-12-06",
+      "start": "2027-06-27",
+      "end": "2027-06-27"
+    },
+    {
+      "id": "hub",
+      "kind": "communities",
+      "title": "HamburgFossilsHub",
+      "city": "Hamburg",
+      "description": {
+        "es": "Proyecto de coleccionistas de fósiles de Hamburgo.",
+        "de": "Projekt Hamburger Fossiliensammler."
+      },
+      "sources": [
+        "https://gratis-4475447.webadorsite.com/"
+      ],
+      "verified": "2026-12-06"
+    },
+    {
+      "id": "steinkern",
+      "kind": "communities",
+      "title": "Steinkern",
+      "city": "",
+      "description": {
+        "es": "Foro y materiales sobre fósiles.",
+        "de": "Forum und Beiträge zu Fossilien."
+      },
+      "sources": [
+        "https://www.steinkern.de/"
+      ],
+      "verified": "2026-12-06"
+    },
+    {
+      "id": "atlas",
+      "kind": "communities",
+      "title": "Mineralienatlas",
+      "city": "",
+      "description": {
+        "es": "Comunidad y base de datos de mineralogía.",
+        "de": "Community und mineralogische Datenbank."
+      },
+      "sources": [
+        "https://www.mineralienatlas.de/"
+      ],
+      "verified": "2026-12-06"
+    },
+    {
+      "id": "mindat",
+      "kind": "communities",
+      "title": "Mindat",
+      "city": "",
+      "description": {
+        "es": "Base de datos mineralógica y de localidades.",
+        "de": "Datenbank zu Mineralien und Fundorten."
+      },
+      "sources": [
+        "https://www.mindat.org/"
+      ],
+      "verified": "2026-12-06"
+    },
+    {
+      "id": "geotope-hh",
+      "kind": "bibliography",
+      "title": "Geotope in Hamburg",
+      "city": "Hamburg",
+      "description": {
+        "es": "Inventario geoturístico del servicio geológico de Hamburgo.",
+        "de": "Geotouristisches Verzeichnis des Geologischen Landesamts Hamburg."
+      },
+      "sources": [
+        "https://archiv.transparenz.hamburg.de/hmbtgarchive/HMDK/trefferanzeige_236904_snap_40.HTML"
+      ],
+      "verified": "2026-12-06"
+    },
+    {
+      "id": "geo-grube",
+      "kind": "research",
+      "title": "Alf Grube · Verhandlungen 48",
+      "city": "Hamburg",
+      "description": {
+        "es": "Publicación de Alf Grube en la serie científica del NWV.",
+        "de": "Publikation von Alf Grube in der wissenschaftlichen Reihe des NWV."
+      },
+      "sources": [
+        "https://nwv-hamburg.de/wp-content/uploads/2024/05/Verhandlungen-48_Grube.pdf"
+      ],
+      "verified": "2026-12-06"
+    },
+    {
+      "id": "aspiotis-thesis",
+      "kind": "research",
+      "title": "Understanding written artefacts on rock-base supports",
+      "city": "Hamburg",
+      "description": {
+        "es": "Tesis de Stylianos Aspiotis sobre alteración y cristaloquímica de minerales.",
+        "de": "Dissertation von Stylianos Aspiotis zur Verwitterung und Kristallchemie gesteinsbildender Minerale."
+      },
+      "sources": [
+        "https://ediss.sub.uni-hamburg.de/handle/ediss/10334"
+      ],
+      "verified": "2026-12-06"
+    },
+    {
+      "id": "stolpe",
+      "kind": "museums",
+      "title": "Urzeithof Stolpe",
+      "city": "Stolpe",
+      "description": {
+        "es": "Museo con colecciones paleontológicas y geológicas al sur de Kiel.",
+        "de": "Museum mit paläontologischen und geologischen Sammlungen südlich von Kiel."
+      },
+      "sources": [
+        "https://www.urzeithof.de/",
+        "https://www.dggv.de/geotope/urzeithof-stolpe-reise-durch-die-erdgeschichte/"
+      ],
+      "verified": "2026-12-06",
+      "lat": 54.1291,
+      "lon": 10.21811,
+      "layers": [
+        "museums"
+      ],
+      "access": {
+        "es": "Consulta los horarios y entradas del museo.",
+        "de": "Öffnungszeiten und Eintritt beim Museum prüfen."
+      },
+      "restriction": {
+        "es": "Exposición. Las muestras pertenecen a la colección.",
+        "de": "Ausstellung. Die Stücke sind Teil der Sammlung."
+      },
+      "specimens": {
+        "es": "Fósiles y muestras geológicas.",
+        "de": "Fossilien und geologische Sammlungsstücke."
+      }
+    },
+    {
+      "id": "segeberg",
+      "kind": "sites",
+      "title": "Kalkberg Bad Segeberg",
+      "city": "Bad Segeberg",
+      "description": {
+        "es": "Geotopo y punto de visita de la cueva del Kalkberg.",
+        "de": "Geotop und Besucherpunkt der Kalkberghöhle."
+      },
+      "sources": [
+        "https://www.dggv.de/geotope/kalkberg-bad-segeberg-hoehlenfuehrung-3/",
+        "https://noctalis.de/"
+      ],
+      "verified": "2026-12-06",
+      "lat": 53.935556,
+      "lon": 10.316389,
+      "layers": [
+        "mineralSites"
+      ],
+      "access": {
+        "es": "Punto de visita publicado. Acceso a la cueva según el programa del operador.",
+        "de": "Veröffentlichter Besucherpunkt. Höhlenzugang nach Programm des Betreibers."
+      },
+      "restriction": {
+        "es": "Visita guiada. No retirar muestras.",
+        "de": "Geführter Besuch. Keine Proben entnehmen."
+      },
+      "specimens": {
+        "es": "Yeso y anhidrita del domo salino.",
+        "de": "Gips und Anhydrit des Salzstocks."
+      }
+    },
+    {
+      "id": "niendorf-2025",
+      "kind": "trips",
+      "title": "Steine, Fossilien und Meer",
+      "city": "Timmendorfer Strand / Niendorf",
+      "description": {
+        "es": "Excursión celebrada en 2025. Se conserva el punto de encuentro público como referencia histórica.",
+        "de": "Exkursion aus dem Jahr 2025. Der öffentliche Treffpunkt bleibt als historische Referenz verzeichnet."
+      },
+      "sources": [
+        "https://www.dggv.de/geotope/steine-fossilien-und-meer-2/"
+      ],
+      "verified": "2026-12-06",
+      "start": "2025-09-13",
+      "end": "2025-09-13",
+      "lat": 53.991606,
+      "lon": 10.840411,
+      "layers": [
+        "trips"
+      ],
+      "access": {
+        "es": "Tramo de playa. El anuncio corresponde a una excursión pasada.",
+        "de": "Strandabschnitt. Die Ankündigung bezieht sich auf eine vergangene Exkursion."
+      },
+      "restriction": {
+        "es": "El anuncio no otorga permiso de recolección. Consulta la señalización local.",
+        "de": "Die Ankündigung erteilt keine Sammelerlaubnis. Örtliche Hinweise beachten."
+      },
+      "specimens": {
+        "es": "Tema de la excursión: fósiles, sedimentos y cantos de playa.",
+        "de": "Thema der Exkursion: Fossilien, Sedimente und Strandgerölle."
+      }
+    },
+    {
+      "id": "metaheimite",
+      "kind": "research",
+      "title": "Metaheimite, a new mineral",
+      "city": "Hamburg",
+      "description": {
+        "es": "Trabajo de descripción mineralógica con participación de Malcherek, Mihailova y Schlüter.",
+        "de": "Mineralogische Erstbeschreibung unter Beteiligung von Malcherek, Mihailova und Schlüter."
+      },
+      "sources": [
+        "https://doi.org/10.1180/mgm.2025.10157",
+        "https://www.csmc.uni-hamburg.de/about/people/schlueter.html"
+      ],
+      "verified": "2026-12-06"
+    }
+  ],
+  "sources": [
+    {
+      "id": "uhh",
+      "name": "Universität Hamburg · Erdsystemwissenschaften",
+      "url": "https://www.geo.uni-hamburg.de/",
+      "category": "people",
+      "enabled": true
+    },
+    {
+      "id": "mineralogy",
+      "name": "Universität Hamburg · Mineralogie",
+      "url": "https://www.geo.uni-hamburg.de/mineralogie/mitarbeiter.html",
+      "category": "people",
+      "enabled": true
+    },
+    {
+      "id": "micro",
+      "name": "Universität Hamburg · Mikropaläontologie",
+      "url": "https://www.geo.uni-hamburg.de/geologie/personen/arbeitsgruppe-mikropalaeontologie.html",
+      "category": "people",
+      "enabled": true
+    },
+    {
+      "id": "lib",
+      "name": "Leibniz-Institut LIB",
+      "url": "https://leibniz-lib.de/",
+      "category": "people",
+      "enabled": true
+    },
+    {
+      "id": "lib-team",
+      "name": "Museum der Natur Hamburg · Team",
+      "url": "https://hamburg.leibniz-lib.de/de/ueber-das-museum/team.html",
+      "category": "people",
+      "enabled": true
+    },
+    {
+      "id": "nwv",
+      "name": "Naturwissenschaftlicher Verein in Hamburg",
+      "url": "https://nwv-hamburg.de/",
+      "category": "events",
+      "enabled": true
+    },
+    {
+      "id": "nwv-geo",
+      "name": "NWV · Geologische Gruppe",
+      "url": "https://nwv-hamburg.de/arbeitsgruppen/geologische-gruppe/",
+      "category": "events",
+      "enabled": true
+    },
+    {
+      "id": "vfmg",
+      "name": "VFMG",
+      "url": "https://vfmg.de/",
+      "category": "events",
+      "enabled": true
+    },
+    {
+      "id": "gfg",
+      "name": "Gesellschaft für Geschiebekunde",
+      "url": "https://www.geschiebekunde.de/",
+      "category": "events",
+      "enabled": true
+    },
+    {
+      "id": "steinkern",
+      "name": "Steinkern",
+      "url": "https://www.steinkern.de/",
+      "category": "communities",
+      "enabled": true
+    },
+    {
+      "id": "atlas",
+      "name": "Mineralienatlas",
+      "url": "https://www.mineralienatlas.de/",
+      "category": "sites",
+      "enabled": true
+    },
+    {
+      "id": "mindat",
+      "name": "Mindat",
+      "url": "https://www.mindat.org/",
+      "category": "sites",
+      "enabled": true
+    },
+    {
+      "id": "erleben",
+      "name": "geologisch erleben",
+      "url": "https://geologisch-erleben.de/",
+      "category": "trips",
+      "enabled": true
+    },
+    {
+      "id": "erleben-2027",
+      "name": "geologisch erleben · Termine",
+      "url": "https://geologisch-erleben.de/anmeldef.htm",
+      "category": "trips",
+      "enabled": true
+    },
+    {
+      "id": "dmg",
+      "name": "Deutsche Mineralogische Gesellschaft",
+      "url": "https://www.dmg-home.org/",
+      "category": "research",
+      "enabled": true
+    },
+    {
+      "id": "palges",
+      "name": "Paläontologische Gesellschaft",
+      "url": "https://www.palges.de/",
+      "category": "research",
+      "enabled": true
+    },
+    {
+      "id": "aph",
+      "name": "Arbeitskreis Paläontologie Hannover",
+      "url": "https://www.ap-h.de/",
+      "category": "events",
+      "enabled": true
+    },
+    {
+      "id": "kiel",
+      "name": "Christian-Albrechts-Universität zu Kiel",
+      "url": "https://www.uni-kiel.de/",
+      "category": "research",
+      "enabled": true
+    },
+    {
+      "id": "hub",
+      "name": "HamburgFossilsHub",
+      "url": "https://gratis-4475447.webadorsite.com/",
+      "category": "communities",
+      "enabled": true
+    },
+    {
+      "id": "fair",
+      "name": "minerale Hamburg-Schnelsen",
+      "url": "https://www.minerale-messe.de/besucherinfo.html",
+      "category": "fairs",
+      "enabled": true
+    },
+    {
+      "id": "geotopes",
+      "name": "Geotope in Hamburg",
+      "url": "https://archiv.transparenz.hamburg.de/hmbtgarchive/HMDK/trefferanzeige_236904_snap_40.HTML",
+      "category": "sites",
+      "enabled": true
+    },
+    {
+      "id": "crossref",
+      "name": "Crossref · Mineralogy & palaeontology",
+      "url": "https://api.crossref.org/works",
+      "category": "research",
+      "enabled": true
+    },
+    {
+      "id": "dggv",
+      "name": "DGGV · Geotope",
+      "url": "https://www.dggv.de/geologie-erleben/",
+      "category": "sites",
+      "enabled": true
+    },
+    {
+      "id": "nwv-agenda",
+      "name": "NWV · Veranstaltungen",
+      "url": "https://nwv-hamburg.de/veranstaltungen/",
+      "category": "events",
+      "enabled": true
+    },
+    {
+      "id": "lib-agenda",
+      "name": "Museum der Natur · Veranstaltungen",
+      "url": "https://hamburg.leibniz-lib.de/de/veranstaltungen.html",
+      "category": "events",
+      "enabled": true
+    }
+  ],
+  "relations": [
+    [
+      "uhh-min",
+      "uhh",
+      "unit_of"
+    ],
+    [
+      "uhh-micro",
+      "uhh",
+      "unit_of"
+    ],
+    [
+      "nwv-xmas",
+      "nwv",
+      "organized_by"
+    ],
+    [
+      "nwv-palaeo",
+      "nwv",
+      "organized_by"
+    ],
+    [
+      "lagerdorf-2027",
+      "lagerdorf",
+      "related_site"
+    ],
+    [
+      "metaheimite",
+      "uhh-min",
+      "related_to"
+    ]
+  ],
+  "coverage": [
+    "Hamburg", "Norderstedt", "Ahrensburg", "Pinneberg", "Wedel", "Lüneburg",
+    "Stade", "Buxtehude", "Lübeck", "Kiel", "Neumünster", "Bremen", "Hannover", "Flensburg"
+  ],
+  "history": [
+    {
+      "date": "2026-12-06",
+      "description": {
+        "es": "Carga inicial del catálogo y registro de fuentes de vigilancia.",
+        "de": "Erster Katalogimport und Anlage der Beobachtungsquellen."
+      }
+    }
+  ]
+}
