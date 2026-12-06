@@ -45,7 +45,7 @@ export function backend(config) {
     },
     people: () => rest('candidates?select=id,profile&order=id'),
     review: () => rest('candidate_review?select=url,title,source_id,detected_at&order=detected_at.desc&limit=100'),
-    queue: body => rest('candidate_review?on_conflict=url', {method:'POST',body,prefer:'resolution=ignore-duplicates,return=minimal'}),
+    queue: body => rest('candidate_review?on_conflict=url&select=url', {method:'POST',body,prefer:'resolution=ignore-duplicates,return=representation'}),
     contacts: () => rest('contact_records?select=*&order=updated_at.desc'),
     history: () => rest('contact_history?select=person_id,action,occurred_at&order=occurred_at.desc&limit=100'),
     save: body => rest('contact_records?on_conflict=owner_id,person_id', {method:'POST',body,prefer:'resolution=merge-duplicates,return=minimal'}),

@@ -28,6 +28,18 @@ function canonical(url) {
   value.searchParams.sort();
   return value.href;
 }
+function candidateKey(title) {
+  const clean = normalize(title).replace(/\b(?:prof|dr|habil|phd)\b\.?/g,' ').replace(/[^\p{L}, -]/gu,' ').trim();
+  const parts = clean.split(',').map(part=>part.trim()).filter(Boolean);
+  if (parts.length === 2) parts.reverse();
+  return parts.join(' ').replace(/\s+/g,' ');
+}
+export function knownCandidate(item, candidates) {
+  const key = candidateKey(item.title);
+  const host = new URL(item.url).hostname.replace(/^www\./,'');
+  return candidates.some(person => key === candidateKey(person.title)
+    && person.sources?.some(url => new URL(url).hostname.replace(/^www\./,'') === host));
+}
 export function extractLinks(html, base, category) {
   const items = new Map();
   for (const match of html.matchAll(linkPattern)) {
@@ -133,6 +145,7 @@ async function run() {
   const firstInRun = new Set(), fresh = [];
   for (const item of observations) {
     const url = canonical(item.url), key = hash(url);
+    if (item.kind === 'candidate' && knownCandidate(item,candidates)) continue;
     if (!known.has(url) && !seen.has(key) && !firstInRun.has(key)) fresh.push(item);
     firstInRun.add(key);
   }
@@ -143,8 +156,8 @@ async function run() {
   let queueStatus = '';
   if (api) {
     try {
-      if (newCandidates.length) await api.queue(newCandidates.map(item=>({url:item.url,title:item.title,source_id:item.source})));
-      queueStatus = ' Cola privada actualizada.';
+      const added = newCandidates.length ? await api.queue(newCandidates.map(item=>({url:item.url,title:item.title,source_id:item.source}))) : [];
+      queueStatus = ' Perfiles incorporados a la cola privada: '+added.length+'.';
     } catch {
       queueStatus = ' Cola privada inaccesible. Se reintentará la incorporación de perfiles.';
       for (const item of newCandidates) firstInRun.delete(hash(canonical(item.url)));

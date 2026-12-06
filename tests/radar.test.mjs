@@ -4,7 +4,7 @@ import { readFile } from 'node:fs/promises';
 import { filterRecords, score, weights, localDate, safeUrl, sourcesHtml } from '../site/model.mjs';
 import { csv, workbook } from '../site/export.mjs';
 import { backend } from '../site/backend.mjs';
-import { extractLinks } from '../scripts/watch.mjs';
+import { extractLinks, knownCandidate } from '../scripts/watch.mjs';
 const catalog = JSON.parse(await readFile(new URL('../site/data/catalog.json',import.meta.url)));
 test('public IDs, references, source registry, metadata and coordinates are consistent', () => {
   const ids = new Set(catalog.records.map(r=>r.id));
@@ -57,6 +57,12 @@ test('Excel export generates an OOXML ZIP with typed strings', async () => {
 test('candidate discovery deduplicates links and limits observations to the reviewed domain', () => {
   const html='<a href="/personen/person.html?utm_source=a">Person Eins</a><a href="/personen/person.html#bio">Person Eins</a><a href="https://else.test/events/dates/">Andere Termine</a>';
   assert.deepEqual(extractLinks(html,'https://institut.test/','people'),[{url:'https://institut.test/personen/person.html',title:'Person Eins',kind:'candidate'}]);
+});
+test('known candidate names on the same institutional site do not reenter the review queue', () => {
+  const known = [{title:'Gerhard Schmiedl',sources:['https://www.geo.uni-hamburg.de/geologie/personen/']}];
+  assert.equal(knownCandidate({title:'Prof. Dr. Gerhard Schmiedl',url:'https://geo.uni-hamburg.de/geologie/personen/schmiedl.html'},known),true);
+  assert.equal(knownCandidate({title:'Schmiedl, Prof. Dr. Gerhard',url:'https://www.geo.uni-hamburg.de/geologie/personen/schmiedl.html'},known),true);
+  assert.equal(knownCandidate({title:'Gerhard Schmiedl',url:'https://other.example.org/personen/schmiedl.html'},known),false);
 });
 test('rejects missing project credentials, service keys and non-Supabase domains', () => {
   assert.equal(backend({supabaseUrl:'https://demo.supabase.co',supabasePublishableKey:'sb_secret_x'}),null);
