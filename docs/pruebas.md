@@ -18,7 +18,7 @@ Para reproducir el ensayo SQL, descarga PGlite y añade su módulo a `RADAR_PGLI
 
 ## Visualización móvil y filtros
 
-Edge/Chromium ejecutó `scripts/test-browser.mjs` en 1440 × 1000 y 390 × 844. Se verificaron los menús, los dos idiomas, la búsqueda, los diálogos, las exportaciones y el guardado del registro simulado. Las capturas locales de escritorio, móvil y mapa se generan en `reports/`.
+Edge/Chromium ejecutó `scripts/test-browser.mjs` en 1440 × 1000, 768 × 1024 y 390 × 844. Se verificaron los menús, los dos idiomas, la búsqueda, los diálogos, las exportaciones y el guardado del registro simulado. Las capturas locales de escritorio, tableta, móvil y mapa se generan en `reports/`.
 
 Deja en ejecución `node scripts/serve.mjs`. Para reproducir la prueba, usa la URL de `playwright/index.mjs` en `RADAR_PLAYWRIGHT_MODULE` y la ruta del ejecutable Chromium o Edge en `RADAR_EDGE`.
 

@@ -69,6 +69,14 @@ try {
   await wait(mobile,'#results article');
   assert.equal(await mobile.locator('#navigation').isVisible(),false);
 
+  const tablet = await browser.newPage({viewport:{width:768,height:1024},hasTouch:true});
+  track(tablet);
+  await tablet.goto(base);
+  await wait(tablet,'.hero');
+  assert.equal(await tablet.locator('body').evaluate(body=>body.scrollWidth<=innerWidth),true);
+  assert.equal(await tablet.locator('#navigation').isVisible(),true);
+  await screenshot(tablet,'tablet.png');
+
   const privatePage = await browser.newPage();
   track(privatePage);
   const responses = { people:[{id:'p-001',profile:{title:'Cuenta de prueba',identity:'confirmed',city:'Hamburg'}}], contacts:[] };
@@ -110,5 +118,5 @@ try {
   await wait(privatePage,'#login');
   assert.equal(await privatePage.locator('#contact').count(),0);
   assert.deepEqual(bad,[]);
-  console.log('Edge / Chromium: escritorio, móvil, español, alemán, búsqueda, fichas, 3 exportaciones, mapa Leaflet/OSM y flujo privado simulado OK.');
+  console.log('Edge / Chromium: escritorio, tableta, móvil, español, alemán, búsqueda, fichas, 3 exportaciones, mapa Leaflet/OSM y flujo privado simulado OK.');
 } finally { await browser.close(); }
